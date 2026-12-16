@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenuMalin — Menus économiques pour la semaine</title>
+  <style>
+    :root{
+      --sage:#7d9a82;
+      --sage-dark:#466c50;
+      --sage-light:#dfe9de;
+      --beige:#f4ead8;
+      --beige-2:#fbf7ef;
+      --white:#ffffff;
+      --ink:#203126;
+      --muted:#69786d;
+      --danger:#b84a4a;
+      --ok:#2f7d4b;
+      --shadow:0 18px 50px rgba(39,57,43,.13);
+      --shadow-sm:0 10px 25px rgba(39,57,43,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(125,154,130,.25), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(244,234,216,.9), transparent 35%),
+        linear-gradient(135deg,#fffaf2 0%,#f7fbf4 58%,#edf5ea 100%);
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,.76);
+      backdrop-filter: blur(18px);
+      border-bottom:1px solid rgba(70,108,80,.12);
+    }
+    .nav{
+      max-width:1220px;
+      margin:auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      letter-spacing:-.04em;
+      font-size:1.35rem;
+    }
+    .logo{
+      width:42px;height:42px;border-radius:15px;
+      display:grid;place-items:center;
+      color:white;
+      background:linear-gradient(135deg,var(--sage-dark),var(--sage));
+      box-shadow:0 12px 28px rgba(70,108,80,.28);
+    }
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      background:rgba(244,234,216,.58);
+      border:1px solid rgba(70,108,80,.12);
+      padding:5px;
+      border-radius:999px;
+    }
+    .navlinks button{
+      border:0;
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+      padding:10px 14px;
+      border-radius:999px;
+      transition:.25s;
+      font-weight:700;
+      font-size:.92rem;
+    }
+    .navlinks button.active,.navlinks button:hover{
+      color:var(--sage-dark);
+      background:white;
+      box-shadow:0 8px 20px rgba(70,108,80,.11);
+    }
+    .mobile-toggle{display:none}
+    .container{
+      max-width:1220px;
+      margin:auto;
+      padding:28px 18px 70px;
+    }
+    .view{display:none;animation:fade .35s ease}
+    .view.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .hero{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .hero-card,.panel,.card{
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(70,108,80,.12);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-card{
+      padding:42px;
+      position:relative;
+      overflow:hidden;
+      min-height:520px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute;
+      width:360px;height:360px;
+      border-radius:50%;
+      right:-120px;top:-130px;
+      background:linear-gradient(135deg,rgba(125,154,130,.35),rgba(244,234,216,.1));
+      z-index:0;
+    }
+    .hero-card > *{position:relative;z-index:1}
+    .eyebrow{
+      width:max-content;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:var(--sage-light);
+      color:var(--sage-dark);
+      border-radius:999px;
+      padding:8px 13px;
+      font-size:.85rem;
+      font-weight:850;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(2.2rem,5vw,4.8rem);
+      line-height:.95;
+      letter-spacing:-.075em;
+    }
+    .lead{
+      color:var(--muted);
+      font-size:1.12rem;
+      line-height:1.65;
+      max-width:660px;
+      margin:22px 0 26px;
+    }
+    .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .btn{
+      border:0;
+      cursor:pointer;
+      border-radius:16px;
+      padding:13px 18px;
+      font-weight:850;
+      color:var(--ink);
+      background:white;
+      box-shadow:0 9px 22px rgba(39,57,43,.10);
+      transition:.25s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(39,57,43,.15)}
+    .btn.primary{color:white;background:linear-gradient(135deg,var(--sage-dark),var(--sage))}
+    .btn.ghost{box-shadow:none;border:1px solid rgba(70,108,80,.18);background:rgba(255,255,255,.62)}
+    .btn.small{padding:9px 11px;border-radius:13px;font-size:.86rem}
+    .btn.danger{color:var(--danger)}
+    .form-panel{padding:22px}
+    .form-title{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+    .form-title h2,.section-head h2{margin:0;font-size:1.35rem;letter-spacing:-.04em}
+    .form-title p,.section-head p{margin:7px 0 0;color:var(--muted);line-height:1.5}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
+    label{font-weight:800;font-size:.86rem;color:#36483b}
+    input,select,textarea{
+      width:100%;
+      border:1px solid rgba(70,108,80,.18);
+      background:rgba(255,255,255,.88);
+      border-radius:14px;
+      padding:12px 13px;
+      outline:none;
+      color:var(--ink);
+      transition:.2s;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--sage);
+      box-shadow:0 0 0 4px rgba(125,154,130,.16);
+    }
+    textarea{min-height:76px;resize:vertical}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      border:1px solid rgba(70,108,80,.15);
+      background:rgba(244,234,216,.5);
+      border-radius:999px;
+      padding:9px 12px;
+      cursor:pointer;
+      user-select:none;
+      color:var(--muted);
+      font-weight:750;
+      font-size:.88rem;
+      transition:.2s;
+    }
+    .chip input{display:none}
+    .chip:has(input:checked),.chip.active{
+      color:var(--sage-dark);
+      background:var(--sage-light);
+      border-color:rgba(70,108,80,.3);
+    }
+    .disliked-section{
+      background:linear-gradient(135deg,rgba(184,74,74,.06),rgba(244,234,216,.3));
+      border:1px solid rgba(184,74,74,.18);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:13px;
+    }
+    .disliked-header{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:10px;
+      flex-wrap:wrap;
+    }
+    .disliked-header strong{
+      font-size:.92rem;
+      color:var(--danger);
+    }
+    .disliked-header span{
+      font-size:.78rem;
+      color:var(--muted);
+      background:rgba(255,255,255,.65);
+      border:1px solid rgba(184,74,74,.13);
+      padding:4px 8px;
+      border-radius:999px;
+      font-weight:750;
+    }
+    .disliked-chips{
+      display:flex;
+      gap:7px;
+      flex-wrap:wrap;
+      min-height:36px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .disliked-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      background:rgba(184,74,74,.12);
+      border:1px solid rgba(184,74,74,.25);
+      color:#a94738;
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:.82rem;
+      font-weight:750;
+      cursor:default;
+      transition:.2s;
+    }
+    .disliked-chip .remove-disliked{
+      width:16px;height:16px;
+      border-radius:50%;
+      background:rgba(184,74,74,.25);
+      border:0;
+      cursor:pointer;
+      display:grid;place-items:center;
+      font-size:.7rem;
+      font-weight:900;
+      color:#a94738;
+      line-height:1;
+      transition:.15s;
+      flex-shrink:0;
+    }
+    .disliked-chip .remove-disliked:hover{
+      background:var(--danger);
+      color:white;
+    }
+    .disliked-empty{
+      color:var(--muted);
+      font-size:.82rem;
+      font-style:italic;
+    }
+    .disliked-picker{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(132px,1fr));
+      gap:6px;
+      max-height:188px;
+      overflow:auto;
+      padding:9px;
+      border:1px solid rgba(184,74,74,.14);
+      border-radius:14px;
+      background:rgba(255,255,255,.58);
+      scrollbar-width:thin;
+      scrollbar-color:rgba(184,74,74,.3) transparent;
+    }
+    .disliked-option{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      padding:7px 8px;
+      border-radius:10px;
+      cursor:pointer;
+      color:var(--muted);
+      font-size:.82rem;
+      font-weight:650;
+      line-height:1.25;
+      transition:.15s;
+    }
+    .disliked-option:hover{background:rgba(244,234,216,.65);color:var(--ink)}
+    .disliked-option input{
+      width:16px;
+      height:16px;
+      padding:0;
+      flex:0 0 auto;
+      accent-color:var(--sage-dark);
+      cursor:pointer;
+    }
+    .disliked-option:has(input:checked){
+      background:rgba(125,154,130,.17);
+      color:var(--sage-dark);
+    }
+    .disliked-add{
+      display:flex;
+      gap:8px;
+      margin-top:10px;
+      align-items:center;
+    }
+    .disliked-add input{
+      flex:1;
+      padding:9px 12px;
+      font-size:.88rem;
+      border-radius:12px;
+    }
+    .disliked-add .btn{
+      padding:9px 12px;
+      font-size:.84rem;
+      border-radius:12px;
+      white-space:nowrap;
+    }
+    .disliked-info{
+      font-size:.78rem;
+      color:var(--muted);
+      margin-top:8px;
+      line-height:1.4;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin-top:22px;
+    }
+    .stat{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(244,234,216,.58);
+      border:1px solid rgba(70,108,80,.1);
+    }
+    .stat strong{display:block;font-size:1.45rem;letter-spacing:-.04em}
+    .stat span{color:var(--muted);font-size:.84rem;font-weight:750}
+    .preview-img{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:10px;
+    }
+    .preview-img img{
+      width:100%;
+      height:132px;
+      object-fit:cover;
+      border-radius:20px;
+      box-shadow:var(--shadow-sm);
+    }
+    .preview-img img:nth-child(2){transform:translateY(18px)}
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:20px;
+    }
+    .toolbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    .panel{padding:22px;margin-bottom:20px}
+    .budget-box{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:15px;
+      align-items:center;
+    }
+    .progress{
+      height:12px;
+      border-radius:999px;
+      overflow:hidden;
+      background:#e9eee7;
+      margin-top:10px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--sage),var(--sage-dark));
+      border-radius:999px;
+      transition:.4s;
+    }
+    .bar.over{background:linear-gradient(90deg,#e1a268,var(--danger))}
+    .notice{
+      padding:12px 14px;
+      border-radius:16px;
+      background:var(--beige-2);
+      color:var(--muted);
+      border:1px solid rgba(70,108,80,.12);
+      line-height:1.45;
+    }
+    .week{
+      display:grid;
+      grid-template-columns:repeat(7,minmax(210px,1fr));
+      gap:14px;
+      overflow-x:auto;
+      padding-bottom:10px;
+    }
+    .day{
+      background:rgba(255,255,255,.84);
+      border:1px solid rgba(70,108,80,.12);
+      border-radius:22px;
+      padding:14px;
+      min-width:220px;
+      box-shadow:var(--shadow-sm);
+    }
+    .day h3{margin:0 0 12px;font-size:1.05rem;letter-spacing:-.03em;color:var(--sage-dark)}
+    .meal{
+      border:1px solid rgba(70,108,80,.10);
+      background:linear-gradient(180deg,#fff,rgba(244,234,216,.38));
+      border-radius:18px;
+      overflow:hidden;
+      margin-bottom:12px;
+    }
+    .meal img,.recipe-card img{
+      width:100%;
+      height:118px;
+      object-fit:cover;
+      display:block;
+      background:#e8eadf;
+    }
+    .meal-body{padding:11px}
+    .meal-type{
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:.68rem;
+      font-weight:900;
+    }
+    .meal-name{margin:4px 0 8px;font-weight:900;line-height:1.2}
+    .meal-empty{
+      border-style:dashed;
+      background:rgba(184,74,74,.045);
+    }
+    .meal-empty p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:.82rem;
+      line-height:1.45;
+    }
+    .meta{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+    .pill{
+      font-size:.73rem;
+      font-weight:850;
+      color:var(--sage-dark);
+      background:var(--sage-light);
+      padding:5px 8px;
+      border-radius:999px;
+    }
+    .pill.beige{background:var(--beige);color:#725e38}
+    .pill.red{background:#ffe9e5;color:#a94738}
+    .meal-actions{display:flex;gap:7px;margin-top:9px}
+    .meal-actions .btn{flex:1}
+    .recipes-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .recipe-card{overflow:hidden}
+    .recipe-card img{height:185px}
+    .recipe-content{padding:16px}
+    .recipe-content h3{margin:0 0 7px;font-size:1.08rem;letter-spacing:-.03em}
+    .recipe-content p{color:var(--muted);line-height:1.45;margin:0 0 12px;font-size:.92rem}
+    .recipe-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+    .shopping-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:20px;
+      align-items:start;
+    }
+    .shopping-list{
+      display:grid;
+      gap:9px;
+    }
+    .shop-item{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:12px;
+      align-items:center;
+      padding:12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(70,108,80,.10);
+      transition:.2s;
+    }
+    .shop-item.done{opacity:.55;text-decoration:line-through}
+    .shop-item input{width:18px;height:18px}
+    .shop-item strong{display:block}
+    .shop-item span{color:var(--muted);font-size:.86rem}
+    .category-title{
+      margin:17px 0 8px;
+      color:var(--sage-dark);
+      font-size:.9rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+    .profile-grid{
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:20px;
+    }
+    .saved-list{display:grid;gap:12px}
+    .saved-row{
+      display:grid;
+      grid-template-columns:76px 1fr auto;
+      gap:12px;
+      align-items:center;
+      padding:10px;
+      border-radius:18px;
+      background:white;
+      border:1px solid rgba(70,108,80,.11);
+    }
+    .saved-row img{width:76px;height:62px;object-fit:cover;border-radius:14px}
+    .empty{
+      text-align:center;
+      padding:36px 18px;
+      color:var(--muted);
+      background:rgba(255,255,255,.62);
+      border:1px dashed rgba(70,108,80,.25);
+      border-radius:20px;
+    }
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(23,34,26,.52);
+      z-index:100;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      backdrop-filter: blur(8px);
+    }
+    .modal.open{display:flex}
+    .modal-card{
+      width:min(940px,100%);
+      max-height:92vh;
+      overflow:auto;
+      background:#fffdf8;
+      border-radius:28px;
+      box-shadow:0 30px 90px rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.4);
+      animation:pop .24s ease;
+    }
+    @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+    .modal-hero{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:0;
+    }
+    .modal-hero img{width:100%;height:100%;min-height:360px;object-fit:cover}
+    .modal-info{padding:26px}
+    .close{
+      float:right;
+      border:0;
+      background:var(--beige);
+      border-radius:14px;
+      width:40px;height:40px;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .modal-info h2{font-size:2rem;letter-spacing:-.05em;margin:8px 0 8px}
+    .cols{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      padding:0 26px 26px;
+    }
+    .list{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+    .cert{
+      padding:11px 13px;
+      border-radius:16px;
+      background:#edf7ed;
+      color:var(--ok);
+      border:1px solid rgba(47,125,75,.18);
+      font-weight:800;
+      line-height:1.45;
+      margin:12px 0;
+    }
+    .footer-note{
+      margin-top:26px;
+      color:var(--muted);
+      text-align:center;
+      font-size:.9rem;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:24px;
+      transform:translate(-50%,20px);
+      opacity:0;
+      pointer-events:none;
+      z-index:200;
+      width:max-content;
+      max-width:calc(100% - 32px);
+      padding:13px 18px;
+      border-radius:16px;
+      background:rgba(32,49,38,.95);
+      color:white;
+      font-size:.9rem;
+      font-weight:750;
+      line-height:1.4;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      transition:.25s ease;
+      text-align:center;
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media (max-width:980px){
+      .hero,.shopping-grid,.profile-grid,.modal-hero,.cols{grid-template-columns:1fr}
+      .recipes-grid{grid-template-columns:repeat(2,1fr)}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .modal-hero img{height:280px;min-height:auto}
+      .hero-card{min-height:auto}
+    }
+    @media (max-width:760px){
+      .nav{align-items:flex-start}
+      .mobile-toggle{display:inline-flex}
+      .navlinks{
+        position:absolute;
+        top:72px;
+        left:12px;
+        right:12px;
+        display:none;
+        flex-direction:column;
+        border-radius:22px;
+        padding:10px;
+        box-shadow:var(--shadow);
+      }
+      .navlinks.open{display:flex}
+      .navlinks button{width:100%;text-align:left}
+      .hero-card{padding:26px}
+      .grid-2,.recipes-grid,.budget-box{grid-template-columns:1fr}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .toolbar{justify-content:flex-start;width:100%}
+      .toolbar .btn,.actions .btn{width:100%}
+      .preview-img img{height:95px;border-radius:16px}
+      .stats{grid-template-columns:1fr}
+      .container{padding-top:18px}
+      .disliked-add{flex-wrap:wrap}
+      .disliked-add input{flex-basis:100%}
+      .disliked-add .btn{width:100%}
+      .disliked-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .saved-row{grid-template-columns:64px 1fr}
+      .saved-row img{width:64px;height:58px}
+      .saved-row .btn{grid-column:1/-1;width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#" data-nav="accueil" aria-label="MenuMalin accueil">
+        <span class="logo">🥗</span>
+        <span>MenuMalin</span>
+      </a>
+      <button class="btn ghost small mobile-toggle" id="mobileToggle">Menu</button>
+      <div class="navlinks" id="navlinks">
+        <button class="active" data-nav="accueil">Accueil</button>
+        <button data-nav="recettes">Recettes</button>
+        <button data-nav="menus">Menus de la semaine</button>
+        <button data-nav="courses">Courses</button>
+        <button data-nav="profil">Profil</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="accueil" class="view active">
+      <div class="hero">
+        <div class="hero-card">
+          <div>
+            <div class="eyebrow">💚 Menus malins dès 20 € / semaine</div>
+            <h1>Organisez vos repas sans exploser le budget.</h1>
+            <p class="lead">
+              MenuMalin génère automatiquement vos petits-déjeuners, déjeuners et dîners de la semaine selon votre budget, votre magasin, votre alimentation, vos allergies et vos préférences. Plus de 55 recettes pour des repas variés d'une semaine à l'autre.
+            </p>
+            <div class="actions">
+              <button class="btn primary" id="heroGenerate">Générer ma semaine</button>
+              <button class="btn ghost" data-nav="recettes">Explorer les recettes</button>
+            </div>
+          </div>
+          <div>
+            <div class="stats">
+              <div class="stat"><strong id="statBudget">20 €</strong><span>Budget choisi</span></div>
+              <div class="stat"><strong id="statTotal">0 €</strong><span>Coût estimé</span></div>
+              <div class="stat"><strong id="statPeople">1</strong><span>Personne(s)</span></div>
+              <div class="stat"><strong id="statMeals">0</strong><span>Repas planifiés</span></div>
+            </div>
+            <div class="preview-img" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=650&q=80" alt="" onerror="imgFallback(this)">
+              <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=650&q=80" alt="" onerror="imgFallback(this)">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=650&q=80" alt="" onerror="imgFallback(this)">
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel form-panel" id="generator">
+          <div class="form-title">
+            <div>
+              <h2>Votre semaine personnalisée</h2>
+              <p>Modifiez les critères, puis générez un planning et une liste de courses.</p>
+            </div>
+            <span class="pill">Auto</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="budget">Budget hebdomadaire minimum 20 €</label>
+              <input id="budget" type="number" min="20" step="1" value="20" />
+            </div>
+            <div class="field">
+              <label for="people">Nombre de personnes</label>
+              <input id="people" type="number" min="1" max="8" step="1" value="1" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="store">Magasin</label>
+              <select id="store">
+                <option value="Lidl">Lidl</option>
+                <option value="Aldi">Aldi</option>
+                <option value="Leclerc">Leclerc</option>
+                <option value="Carrefour">Carrefour</option>
+                <option value="Intermarché">Intermarché</option>
+                <option value="Auchan">Auchan</option>
+                <option value="U">Super U / Hyper U</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="diet">Type d'alimentation</label>
+              <select id="diet">
+                <option value="classique">Classique</option>
+                <option value="halal">Halal certifié</option>
+                <option value="vegetarien">Végétarien</option>
+                <option value="sansporc">Sans porc</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Filtres rapides</label>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" class="filter" value="halal"> Halal</label>
+              <label class="chip"><input type="checkbox" class="filter" value="vegetarien"> Végétarien</label>
+              <label class="chip"><input type="checkbox" class="filter" value="rapide"> Rapide</label>
+              <label class="chip"><input type="checkbox" class="filter" value="economique"> Économique</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Allergies à éviter</label>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" class="allergy" value="gluten"> Gluten</label>
+              <label class="chip"><input type="checkbox" class="allergy" value="lactose"> Lactose</label>
+              <label class="chip"><input type="checkbox" class="allergy" value="oeuf"> Œuf</label>
+              <label class="chip"><input type="checkbox" class="allergy" value="poisson"> Poisson</label>
+              <label class="chip"><input type="checkbox" class="allergy" value="arachide"> Arachide</label>
+            </div>
+          </div>
+
+          <div class="disliked-section">
+            <div class="disliked-header">
+              <strong>🚫 Aliments que je n'aime pas</strong>
+              <span>Sélection multiple</span>
+            </div>
+            <div id="dislikedChips" class="disliked-chips" aria-live="polite">
+              <span class="disliked-empty">Aucun aliment détesté — ajoutez-en ci-dessous</span>
+            </div>
+            <div class="disliked-picker" id="dislikedOptions" role="group" aria-label="Choisir plusieurs aliments à exclure"></div>
+            <div class="disliked-add">
+              <input id="dislikedInput" type="text" placeholder="Ou tapez un autre aliment…" aria-label="Ajouter un aliment personnalisé" />
+              <button class="btn" id="addDislikedBtn" type="button">Ajouter</button>
+            </div>
+            <p class="disliked-info">
+              Cochez autant d'aliments que nécessaire, puis cliquez sur « Ajouter ». Tous les aliments exclus seront pris en compte dans les menus, les alternatives et les suggestions.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="preferences">Autres préférences ou ingrédients refusés</label>
+            <textarea id="preferences" placeholder="Ex. champignons, thon, épices fortes…"></textarea>
+          </div>
+
+          <button class="btn primary" id="generateBtn" style="width:100%">Créer mon menu économique</button>
+          <p class="footer-note">Prix estimés selon le magasin sélectionné. Les certifications halal doivent être vérifiées sur l'emballage en rayon.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="menus" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Menus de la semaine</h2>
+          <p>Planning modifiable : ouvrez une recette, remplacez-la ou enregistrez-la. Chaque génération propose de nouvelles recettes.</p>
+        </div>
+        <div class="toolbar">
+          <button class="btn ghost" id="regenBtn">Regénérer</button>
+          <button class="btn primary" data-nav="courses">Voir les courses</button>
+        </div>
+      </div>
+
+      <div class="panel budget-box">
+        <div>
+          <strong id="budgetTitle">Budget : 20 €</strong>
+          <div class="progress"><div class="bar" id="budgetBar"></div></div>
+          <p id="budgetText" style="margin:9px 0 0;color:var(--muted)">Générez un menu pour afficher le coût estimé.</p>
+        </div>
+        <div class="notice" id="storeNotice">Magasin : Lidl • prix bas estimés</div>
+      </div>
+
+      <div class="week" id="weekGrid"></div>
+    </section>
+
+    <section id="recettes" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Recettes économiques</h2>
+          <p>Des plats simples, rapides et adaptés à vos contraintes alimentaires.</p>
+        </div>
+        <div class="toolbar">
+          <select id="recipeMealFilter" aria-label="Filtrer par repas">
+            <option value="all">Tous les repas</option>
+            <option value="breakfast">Petit-déjeuner</option>
+            <option value="lunch">Déjeuner</option>
+            <option value="dinner">Dîner</option>
+          </select>
+          <button class="btn ghost" id="applyFilters">Appliquer mes critères</button>
+        </div>
+      </div>
+      <div class="recipes-grid" id="recipesGrid"></div>
+    </section>
+
+    <section id="courses" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Liste de courses automatique</h2>
+          <p>Quantités calculées selon le nombre de personnes et le planning de la semaine.</p>
+        </div>
+        <div class="toolbar">
+          <button class="btn ghost" id="clearChecks">Tout décocher</button>
+          <button class="btn primary" onclick="window.print()">Imprimer</button>
+        </div>
+      </div>
+      <div class="shopping-grid">
+        <div class="panel">
+          <div id="shoppingList" class="shopping-list"></div>
+        </div>
+        <aside class="panel">
+          <h3 style="margin-top:0">Résumé budget</h3>
+          <div class="stats" style="grid-template-columns:1fr 1fr">
+            <div class="stat"><strong id="shopTotal">0 €</strong><span>Total estimé</span></div>
+            <div class="stat"><strong id="shopRemain">0 €</strong><span>Reste / dépassement</span></div>
+          </div>
+          <p class="notice" style="margin-top:14px">
+            Astuce : les prix sont estimés à partir de produits économiques et ajustés selon votre magasin. Privilégiez les marques distributeur, formats familiaux et légumes de saison.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="profil" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Profil & recettes enregistrées</h2>
+          <p>Retrouvez vos favoris et vos réglages actuels.</p>
+        </div>
+        <div class="toolbar">
+          <button class="btn ghost" id="resetSaved">Vider les favoris</button>
+        </div>
+      </div>
+      <div class="profile-grid">
+        <aside class="panel">
+          <h3 style="margin-top:0">Réglages actuels</h3>
+          <div class="shopping-list" id="profileSettings"></div>
+        </aside>
+        <div class="panel">
+          <h3 style="margin-top:0">Recettes enregistrées</h3>
+          <div class="saved-list" id="savedList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="recipeModal" role="dialog" aria-modal="true" aria-label="Détail recette">
+    <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <script>
+    const days = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+    const MEALS = ["breakfast","lunch","dinner"];
+    const mealLabels = {breakfast:"Petit-déjeuner", lunch:"Déjeuner", dinner:"Dîner"};
+    const storeMultipliers = {Lidl:.95,Aldi:.96,Leclerc:1,Carrefour:1.08,"Intermarché":1.05,Auchan:1.07,U:1.03};
+
+    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe9de"/><stop offset="1" stop-color="#f4ead8"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="175" font-size="90" text-anchor="middle">🍽️</text></svg>'
+    );
+    function imgFallback(img){
+      img.onerror = null;
+      img.src = FALLBACK_IMG;
+    }
+
+    const dislikedCatalog = [
+      "champignons","thon","épices fortes","pois chiches","lentilles","chocolat",
+      "ananas","betterave","roquette","cumin","curry","ail","oignon","poivron",
+      "aubergine","brocoli","chou-fleur","céleri","fenouil","fromage",
+      "beurre de cacahuète","miel","confiture","semoule","boulgour","avocat",
+      "kiwi","fruits de mer","mollusques"
+    ];
+
+    /* ---- INGREDIENT FAMILIES for variety ---- */
+    const ingredientFamilies = {
+      breakfast: {
+        oats: ["porridge-banane","smoothie-avoine","overnight-oats-pomme","yaourt-muesli"],
+        egg: ["tartines-oeuf","oeufs-brouilles-toast","crepes-express"],
+        bread: ["tartines-banane-cacahuete","tartines-houmous-concombre","tartines-confiture-orange","pain-perdu"],
+        dairy: ["riz-au-lait","fromage-blanc-fruits"],
+        yogurt: ["pancakes-yaourt"]
+      },
+      lunch: {
+        pasta: ["salade-pates-thon","pates-tomate","pizza-margherita"],
+        rice: ["riz-pois-chiches","salade-riz-oeuf","bowl-poulet-halal","shakshuka"],
+        legume: ["soupe-lentilles","taboule-falafel","salade-lentilles-feta","curry-epinards-pois-chiches"],
+        egg: ["omelette-pommes","salade-pdt-oeuf"],
+        tortilla: ["wrap-poulet-halal","wrap-houmous-crudites","quesadillas-haricots"],
+        soup: ["soupe-legumes-croutons"],
+        poultry: ["croque-dinde-halal"],
+        pork: ["croque-monsieur"],
+        veg: ["quiche-courgette","salade-composee"]
+      },
+      dinner: {
+        pasta: ["pates-carbonara","spaghetti-bolognaise-halal","pates-brocoli-cremeuses","gnocchis-tomate-mozza"],
+        rice: ["dhal-riz","chili-sin-carne","curry-poulet-halal","merlu-riz-haricots","riz-cantonais-veg","ratatouille-riz"],
+        potato: ["gratin-courgette","colin-puree","galettes-pdt-salade","hachis-parmentier-halal"],
+        semoule: ["couscous-legumes","boulettes-boeuf-halal","tajine-poulet-halal"],
+        poultry: ["saucisses-volaille-pdt","poulet-roti-halal-carottes"],
+        legume: ["curry-epinards-pois-chiches","wok-nouilles-legumes"]
+      }
+    };
+
+    const recipes = [
+      {
+        id:"porridge-banane", name:"Porridge banane & cannelle", meal:"breakfast", baseServings:2,
+        time:8, vegetarian:true, halal:true, pork:false, economic:true, allergens:["gluten"],
+        image:"https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=80",
+        desc:"Un petit-déjeuner chaud, rassasiant et très économique.",
+        ingredients:[
+          {name:"Flocons d'avoine", qty:100, unit:"g", price:.42, cat:"Épicerie"},
+          {name:"Bananes", qty:2, unit:"pièces", price:.56, cat:"Fruits & légumes"},
+          {name:"Lait ou boisson végétale", qty:300, unit:"ml", price:.42, cat:"Frais"},
+          {name:"Cannelle", qty:1, unit:"c. à café", price:.05, cat:"Épicerie"}
+        ],
+        steps:["Chauffer les flocons avec le lait 5 minutes.","Ajouter les bananes en rondelles.","Saupoudrer de cannelle et servir chaud."]
+      },
+      {
+        id:"tartines-oeuf", name:"Tartines œuf & avocat", meal:"breakfast", baseServings:2,
+        time:12, vegetarian:true, halal:true, pork:false, economic:false, allergens:["gluten","oeuf"],
+        image:"https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80",
+        desc:"Des tartines complètes pour bien commencer la journée.",
+        ingredients:[
+          {name:"Pain complet", qty:4, unit:"tranches", price:.55, cat:"Boulangerie"},
+          {name:"Œufs", qty:2, unit:"pièces", price:.64, cat:"Frais"},
+          {name:"Avocat", qty:1, unit:"pièce", price:1.1, cat:"Fruits & légumes"},
+          {name:"Citron", qty:.5, unit:"pièce", price:.22, cat:"Fruits & légumes"}
+        ],
+        steps:["Cuire les œufs 7 à 9 minutes.","Écraser l'avocat avec citron, sel et poivre.","Garnir les tartines et ajouter l'œuf coupé."]
+      },
+      {
+        id:"yaourt-muesli", name:"Yaourt, pomme & muesli", meal:"breakfast", baseServings:2,
+        time:5, vegetarian:true, halal:true, pork:false, economic:true, allergens:["lactose","gluten"],
+        image:"https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=900&q=80",
+        desc:"Frais, croquant, prêt en cinq minutes.",
+        ingredients:[
+          {name:"Yaourt nature", qty:250, unit:"g", price:.75, cat:"Frais"},
+          {name:"Pommes", qty:2, unit:"pièces", price:.7, cat:"Fruits & légumes"},
+          {name:"Muesli", qty:80, unit:"g", price:.48, cat:"Épicerie"},
+          {name:"Miel", qty:1, unit:"c. à soupe", price:.12, cat:"Épicerie"}
+        ],
+        steps:["Répartir le yaourt dans deux bols.","Ajouter les pommes en dés et le muesli.","Terminer avec un filet de miel."]
+      },
+      {
+        id:"semoule-dattes", name:"Semoule au lait & dattes", meal:"breakfast", baseServings:2,
+        time:10, vegetarian:true, halal:true, pork:false, economic:true, allergens:["gluten","lactose"],
+        image:"https://images.unsplash.com/photo-1494390248081-4e521a5940db?auto=format&fit=crop&w=900&q=80",
+        desc:"Doux, nourrissant et peu coûteux.",
+        ingredients:[
+          {name:"Semoule fine", qty:90, unit:"g", price:.22, cat:"Épicerie"},
+          {name:"Lait", qty:350, unit:"ml", price:.45, cat:"Frais"},
+          {name:"Dattes", qty:6, unit:"pièces", price:.55, cat:"Épicerie"},
+          {name:"Sucre vanillé", qty:1, unit:"sachet", price:.14, cat:"Épicerie"}
+        ],
+        steps:["Porter le lait à frémissement.","Verser la semoule et remuer 4 minutes.","Ajouter les dattes coupées et servir."]
+      },
+      {
+        id:"smoothie-avoine", name:"Smoothie banane avoine", meal:"breakfast", baseServings:2,
+        time:6, vegetarian:true, halal:true, pork:false, economic:true, allergens:["gluten","arachide"],
+        image:"https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=900&q=80",
+        desc:"Un smoothie épais et économique à emporter.",
+        ingredients:[
+          {name:"Bananes", qty:2, unit:"pièces", price:.56, cat:"Fruits & légumes"},
+          {name:"Flocons d'avoine", qty:70, unit:"g", price:.3, cat:"Épicerie"},
+          {name:"Lait ou boisson végétale", qty:350, unit:"ml", price:.49, cat:"Frais"},
+          {name:"Beurre de cacahuète", qty:1, unit:"c. à soupe", price:.18, cat:"Épicerie"}
+        ],
+        steps:["Mixer tous les ingrédients.","Ajouter un peu d'eau si nécessaire.","Servir bien frais."]
+      },
+      {
+        id:"crepes-express", name:"Crêpes express économiques", meal:"breakfast", baseServings:2,
+        time:18, vegetarian:true, halal:true, pork:false, economic:true, allergens:["gluten","lactose","oeuf"],
+        image:"https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=80",
+        desc:"Quelques crêpes simples avec confiture ou fruit.",
+        ingredients:[
+          {name:"Farine", qty:150, unit:"g", price:.18, cat:"Épicerie"},
+          {name:"Œufs", qty:2, unit:"pièces", price:.64, cat:"Frais"},
+          {name:"Lait", qty:250, unit:"ml", price:.32, cat:"Frais"},
+          {name:"Confiture", qty:2, unit:"c. à soupe", price:.2, cat:"Épicerie"}
+        ],
+        steps:["Mélanger farine, œufs et lait.","Cuire de fines crêpes à la poêle.","Servir avec un peu de confiture."]
+      },
+      {
+        id:"salade-pates-thon", name:"Salade de pâtes au thon", meal:"lunch", baseServings:2,
+        time:18, vegetarian:false, halal:true, pork:false, economic:true, allergens:["gluten","poisson"],
+        image:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80",
+        desc:"Un déjeuner froid, pratique et riche en protéines.",
+        ingredients:[
+          {name:"Pâtes", qty:180, unit:"g", price:.32, cat:"Épicerie"},
+          {name:"Thon en boîte", qty:140, unit:"g", price:1.28, cat:"Épicerie"},
+          {name:"Maïs", qty:120, unit:"g", price:.45, cat:"Épicerie"},
+          {name:"Tomates", qty:2, unit:"pièces", price:.9, cat:"Fruits & légumes"},
+          {name:"Huile d'olive", qty:1, unit:"c. à soupe", price:.12, cat:"Épicerie"}
+        ],
+        steps:["Cuire les pâtes puis refroidir.","Ajouter thon, maïs et tomates.","Assaisonner et mélanger."]
+      },
+      {
+        id:"wrap-poulet-halal", name:"Wrap poulet halal crudités", meal:"lunch", baseServings:2,
+        time:15, vegetarian:false, halal:true, pork:false, economic:false, meat:true,
+        halalCert:"Poulet certifié halal : vérifier le logo de certification sur l'emballage du magasin.",
+        allergens:["gluten","lactose"],
+        image:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=80",
+        desc:"Rapide, frais et compatible halal avec viande certifiée.",
+        ingredients:[
+          {name:"Tortillas de blé", qty:2, unit:"pièces", price:.75, cat:"Boulangerie"},
+          {name:"Blanc de poulet certifié halal", qty:180, unit:"g", price:2.15, cat:"Halal"},
+          {name:"Salade", qty:80, unit:"g", price:.45, cat:"Fruits & légumes"},
+          {name:"Tomates", qty:2, unit:"pièces", price:.9, cat:"Fruits & légumes"},
+          {name:"Yaourt nature", qty:80, unit:"g", price:.24, cat:"Frais"}
+        ],
+        steps:["Cuire le poulet en lamelles avec épices douces.","Mélanger yaourt, sel, poivre et citron.","Garnir les tortillas avec crudités, sauce et poulet."]
+      },
+      {
+        id:"riz-pois-chiches", name:"Riz légumes & pois chiches", meal:"lunch", baseServings:2,
+        time:20, vegetarian:true, halal:true, pork:false, economic:true, allergens:[],
+        image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+        desc:"Un bol complet végétarien, bon marché et rassasiant.",
+        ingredients:[
+          {name:"Riz", qty:160, unit:"g", price:.32, cat:"Épicerie"},
+          {name:"Pois chiches", qty:220, unit:"g", price:.72, cat:"Épicerie"},
+          {name:"Carottes", qty:2, unit:"pièces", price:.35, cat:"Fruits & légumes"},
+          {name:"Courgette", qty:1, unit:"pièce", price:.8, cat:"Fruits & légumes"},
+          {name:"Épices curry", qty:1, unit:"c. à café", price:.08, cat:"Épicerie"}
+        ],
+        steps:["Cuire le riz.","Faire revenir légumes et pois chiches.","Assaisonner au curry et servir sur le riz."]
+      },
+      {
+        id:"omelette-pommes", name:"Omelette pommes de terre", meal:"lunch", baseServings:2,
+        time:20, vegetarian:true, halal:true, pork:false, economic:true, allergens:["oeuf"],
+        image:"https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=900&q=80",
+        desc:"Un classique simple, nourrissant et très abordable.",
+        ingredients:[
+          {name:"Œufs", qty:4, unit:"pièces", price:1.28, cat:"Frais"},
+          {name:"Pommes de terre", qty:450, unit:"g", price:.62, cat:"Fruits & légumes"},
+          {name:"Oignon", qty:1, unit:"pièce", price:.22, cat:"Fruits & légumes"},
+          {name:"Salade", qty:80, unit:"g", price:.45, cat:"Fruits & légumes"}
+        ],
+        steps:["Cuire les pommes de terre en dés.","Battre les œufs, ajouter l'oignon.","Cuire l'omelette et servir avec salade."]
+      },
+      {
+        id:"soupe-lentilles", name:"Soupe lentilles carottes", meal:"lunch", baseServings:2,
+        time:25, vegetarian:true, halal:true, pork:false, economic:true, allergens:[],
+        image:"https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+        desc:"Une soupe protéinée, économique et réconfortante.",
+        ingredients:[
+          {name:"Lentilles vertes", qty:160, unit:"g", price:.45, cat:"Épicerie"},
+          {name:"Carottes", qty:3, unit:"pièces", price:.52, cat:"Fruits & légumes"},
+          {name:"Oignon", qty:1, unit:"pièce", price:.22, cat:"Fruits & légumes"},
+          {name:"Bouillon de légumes", qty:1, unit:"cube", price:.12, cat:"Épicerie"}
+        ],
+        steps:["Rincer les lentilles.","Cuire avec carottes, oignon et bouillon 25 minutes.","Mixer partiellement selon la texture souhaitée."]
+      },
+      {
+        id:"taboule-falafel", name:"Taboulé boulgour & falafels", meal:"lunch", baseServings:2,
+        time:18, vegetarian:true, halal:true, pork:false, economic:false, allergens:["gluten"],
+        image:"https://images.unsplash.com/photo-1593001874117-c99c800e3eb5?auto=format&fit=crop&w=900&q=80",
+        desc:"Un déjeuner parfumé, frais et sans viande.",
+        ingredients:[
+          {name:"Boulgour", qty:160, unit:"g", price:.48, cat:"Épicerie"},
+          {name:"Falafels (pois chiches)", qty:6, unit:"pièces", price:1.65, cat:"Frais"},
+          {name:"Concombre", qty:.5, unit:"pièce", price:.45, cat:"Fruits & légumes"},
+          {name:"Tomates", qty:2, unit:"pièces", price:.9, cat:"Fruits & légumes"},
+          {name:"Persil", qty:.5, unit:"botte", price:.45, cat:"Fruits & légumes"}
+        ],
+        steps:["Réhydrater ou cuire le boulgour.","Couper les légumes finement.","Ajouter les falafels chauds et assaisonner."]
+      },
+      {
+        id:"salade-lentilles-feta", name:"Salade lentilles & feta", meal:"lunch", baseServings:2,
+        time:16, vegetarian:true, halal:true, pork:false, economic:true, allergens:["lactose"],
+        image:"https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=900&q=80",
+        desc:"Fraîche, protéinée et idéale en lunch box.",
+        ingredients:[
+          {name:"Lentilles cuites", qty:250, unit:"g", price:.9, cat:"Épicerie"},
+          {name:"Feta", qty:90, unit:"g", price:1.05, cat:"Frais"},
+          {name:"Concombre", qty:.5, unit:"pièce", price:.45, cat:"Fruits & légumes"},
+          {name:"Oignon rouge", qty:.5, unit:"pièce", price:.2, cat:"Fruits & légumes"},
+          {name:"Huile d'olive", qty:1, unit:"c. à soupe", price:.12, cat:"Épicerie"}
+        ],
+        steps:["Égoutter les lentilles.","Ajouter légumes en dés et feta.","Assaisonner et conserver au frais."]
+      },
+      {
+        id:"dhal-riz", name:"Dhal lentilles corail & riz", meal:"dinner", baseServings:2,
+        time:22, vegetarian:true, halal:true, pork:false, economic:true, allergens:[],
+        image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
+        desc:"Crémeux, parfumé et excellent pour petit budget.",
+        ingredients:[
+          {name:"Lentilles corail", qty:170, unit:"g", price:.55, cat:"Épicerie"},
+          {name:"Riz", qty:150, unit:"g", price:.3, cat:"Épicerie"},
+          {name:"Tomates concassées", qty:200, unit:"g", price:.48, cat:"Épicerie"},
+          {name:"Lait de coco", qty:120, unit:"ml", price:.62, cat:"Épicerie"},
+          {name:"Curry", qty:1, unit:"c. à café", price:.08, cat:"Épicerie"}
+        ],
+        steps:["Cuire le riz à part.","Mijoter lentilles, tomates, coco et curry 18 minutes.","Servir le dhal sur le riz."]
+      },
+      {
+        id:"pates-tomate", name:"Pâtes tomate légumes", meal:"dinner", baseServings:2,
+        time:18, vegetarian:true, halal:true, pork:false, economic:true, allergens:["gluten","lactose"],
+        image:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80",
+        desc:"Rapide, familial et très économique.",
+        ingredients:[
+          {name:"Pâtes", qty:200, unit:"g", price:.36, cat:"Épicerie"},
+          {name:"Sauce tomate", qty:250, unit:"g", price:.72, cat:"Épicerie"},
+          {name:"Courgette", qty:1, unit:"pièce", price:.8, cat:"Fruits & légumes"},
+          {name:"Oignon", qty:1, unit:"pièce", price:.22, cat:"Fruits & légumes"},
+          {name:"Fromage râpé", qty:40, unit:"g", price:.42, cat:"Frais"}
+        ],
+        steps:["Cuire les pâtes.","Faire revenir oignon et courgette.","Ajouter sauce tomate puis mélanger avec les pâtes."]
+      },
+      {
+        id:"curry-poulet-halal", name:"Curry de poulet halal & riz", meal:"dinner", baseServings:2,
+        time:25, vegetarian:false, halal:true, pork:false, economic:false, meat:true,
+        halalCert:"Poulet certifié halal : choisir une barquette portant un organisme certificateur reconnu.",
+        allergens:[],
+        image:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80",
+        desc:"Un dîner complet, simple et savoureux avec poulet certifié halal.",
+        ingredients:[
+          {name:"Blanc de poulet certifié halal", qty:220, unit:"g", price:2.65, cat:"Halal"},
+          {name:"Riz", qty:170, unit:"g", price:.34, cat:"Épicerie"},
+          {name:"Lait de coco", qty:160, unit:"ml", price:.82, cat:"Épicerie"},
+          {name:"Carottes", qty:2, unit:"pièces", price:.35, cat:"Fruits & légumes"},
+          {name:"Curry", qty:1, unit:"c. à café", price:.08, cat:"Épicerie"}
+        ],
+        steps:["Cuire le riz.","Dorer le poulet certifié halal en morceaux.","Ajouter carottes, coco et curry puis mijoter 15 minutes."]
+      },
+      {
+        id:"chili-sin-carne", name:"Chili sin carne", meal:"dinner", baseServings:2,
+        time:24, vegetarian:true, halal:true, pork:false, economic:true, allergens:[],
+        image:"https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=900&q=80",
+        desc:"Haricots rouges, tomate et riz pour un repas complet.",
+        ingredients:[
+          {name:"Haricots rouges", qty:240, unit:"g", price:.78, cat:"Épicerie"},
+          {name:"Riz", qty:150, unit:"g", price:.3, cat:"Épicerie"},
+          {name:"Tomates concassées", qty:250, unit:"g", price:.6, cat:"Épicerie"},
+          {name:"Maïs", qty:100, unit:"g", price:.38, cat:"Épicerie"},
+          {name:"Épices chili", qty:1, unit:"c. à café", price:.08, cat:"Épicerie"}
+        ],
+        steps:["Cuire le riz.","Mijoter haricots, tomate, maïs et épices 15 minutes.","Servir ensemble."]
+      },
+      {
+        id:"boulettes-boeuf-halal", name:"Boulettes de bœuf halal & semoule", meal:"dinner", baseServings:2,
+        time:25, vegetarian:false, halal:true, pork:false, economic:false, meat:true,
+        halalCert:"Bœuf haché certifié halal : certification indiquée sur l'emballage selon disponibilité.",
+        allergens:["gluten","oeuf"],
+        image:"https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=900&q=80",
+        desc:"Des boulettes maison simples avec semoule et légumes.",
+        ingredients:[
+          {name:"Bœuf haché certifié halal", qty:220, unit:"g", price:2.85, cat:"Halal"},
+          {name:"Semoule", qty:160, unit:"g", price:.38, cat:"Épicerie"},
+          {name:"Œuf", qty:1, unit:"pièce", price:.32, cat:"Frais"},
+          {name:"Tomates concassées", qty:250, unit:"g", price:.6, cat:"Épicerie"},
+          {name:"Carottes", qty:2, unit:"pièces", price:.35, cat:"Fruits & légumes"}
+        ],
+        steps:["Mélanger bœuf certifié halal, œuf, sel et épices.","Former et cuire les boulettes.","Servir avec semoule et sauce tomate-carottes."]
+      },
+      {
+        id:"gratin-courgette", name:"Gratin courgettes pommes de terre", meal:"dinner", baseServings:2,
+        time:30, vegetarian:true, halal:true, pork:false, economic:true, allergens:["lactose"],
+        image:"https://images.unsplash.com/photo-1625938144755-652e08e359b7?auto=format&fit=crop&w=900&q=80",
+        desc:"Un gratin doux et économique pour le soir.",
+        ingredients:[
+          {name:"Pommes de terre", qty:500, unit:"g", price:.69, cat:"Fruits & légumes"},
+          {name:"Courgette", qty:1, unit:"pièce", price:.8, cat:"Fruits & légumes"},
+          {name:"Crème légère", qty:120, unit:"ml", price:.55, cat:"Frais"},
+          {name:"Fromage râpé", qty:60, unit:"g", price:.63, cat:"Frais"},
+          {name:"Ail", qty:1, unit:"gousse", price:.08, cat:"Fruits & légumes"}
+        ],
+        steps:["Couper pommes de terre et courgette finement.","Disposer dans un plat avec crème et ail.","Parsemer de fromage et cuire 25 minutes."]
+      },
+      {
+        id:"colin-puree", name:"Colin & purée maison", meal:"dinner", baseServings:2,
+        time:25, vegetarian:false, halal:true, pork:false, economic:false, allergens:["poisson","lactose"],
+        image:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80",
+        desc:"Un plat simple avec poisson blanc et purée.",
+        ingredients:[
+          {name:"Filets de colin", qty:220, unit:"g", price:2.25, cat:"Poisson"},
+          {name:"Pommes de terre", qty:550, unit:"g", price:.76, cat:"Fruits & légumes"},
+          {name:"Lait", qty:120, unit:"ml", price:.16, cat:"Frais"},
+          {name:"Beurre", qty:20, unit:"g", price:.18, cat:"Frais"},
+          {name:"Citron", qty:.5, unit:"pièce", price:.22, cat:"Fruits & légumes"}
+        ],
+        steps:["Cuire les pommes de terre et les écraser avec lait et beurre.","Cuire le colin à la poêle ou vapeur.","Servir avec citron."]
+      },
+      {
+        id:"couscous-legumes", name:"Couscous légumes & pois chiches", meal:"dinner", baseServings:2,
+        time:24, vegetarian:true, halal:true, pork:false, economic:true, allergens:["gluten"],
+        image:"https://images.unsplash.com/photo-1579027989536-b7b1f875659b?auto=format&fit=crop&w=900&q=80",
+        desc:"Un couscous végétarien généreux et petit budget.",
+        ingredients:[
+          {name:"Semoule", qty:170, unit:"g", price:.4, cat:"Épicerie"},
+          {name:"Pois chiches", qty:220, unit:"g", price:.72, cat:"Épicerie"},
+          {name:"Carottes", qty:3, unit:"pièces", price:.52, cat:"Fruits & légumes"},
+          {name:"Courgette", qty:1, unit:"pièce", price:.8, cat:"Fruits & légumes"},
+          {name:"Ras el-hanout", qty:1, unit:"c. à café", price:.08, cat:"Épicerie"}
+        ],
+        steps:["Cuire les légumes avec pois chiches et épices.","Préparer la semoule à l'eau chaude.","Servir les légumes sur la semoule."]
+      }
+    ];
+
+    /* ---- Additional recipes ---- */
+    const I = (name, qty, unit, price, cat) => ({name, qty, unit, price, cat});
+    const unsplash = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+    function mk(o){
+      const {img, ...rest} = o;
+      return Object.assign(
+        {baseServings:2, vegetarian:false, halal:true, pork:false, economic:false, allergens:[]},
+        rest,
+        {image: unsplash(img)}
+      );
+    }
+
+    recipes.push(...[
+      {id:"pain-perdu", name:"Pain perdu à la cannelle", meal:"breakfast", base:"pain", time:15, vegetarian:true, economic:true, allergens:["gluten","oeuf","lactose"], img:"photo-1484723091739-30a097e8f929", desc:"Une façon gourmande de recycler le pain rassis.", ingredients:[I("Pain rassis",4,"tranches",.35,"Boulangerie"),I("Œufs",2,"pièces",.64,"Frais"),I("Lait",150,"ml",.2,"Frais"),I("Sucre",2,"c. à soupe",.06,"Épicerie"),I("Cannelle",1,"c. à café",.05,"Épicerie")], steps:["Battre œufs, lait, sucre et cannelle.","Tremper les tranches de pain.","Dorer à la poêle des deux côtés."]},
+      {id:"pancakes-yaourt", name:"Pancakes moelleux au yaourt", meal:"breakfast", base:"farine", time:20, vegetarian:true, economic:true, allergens:["gluten","oeuf","lactose"], img:"photo-1567620905732-2d1ec7ab7445", desc:"Épais, moelleux et prêts en quelques minutes.", ingredients:[I("Farine",120,"g",.15,"Épicerie"),I("Œufs",1,"pièce",.32,"Frais"),I("Yaourt nature",125,"g",.3,"Frais"),I("Levure chimique",1,"sachet",.12,"Épicerie"),I("Lait",100,"ml",.13,"Frais"),I("Bananes",1,"pièce",.28,"Fruits & légumes")], steps:["Mélanger farine, levure, œuf, yaourt et lait.","Cuire de petits pancakes à la poêle.","Servir avec des rondelles de banane."]},
+      {id:"fromage-blanc-fruits", name:"Fromage blanc, fruits rouges & flocons", meal:"breakfast", base:"laitage", time:5, vegetarian:true, economic:false, allergens:["lactose","gluten"], img:"photo-1488477181946-6428a0291777", desc:"Léger, frais et plein de vitamines.", ingredients:[I("Fromage blanc",300,"g",.75,"Frais"),I("Fruits rouges surgelés",150,"g",1.1,"Surgelés"),I("Flocons d'avoine",40,"g",.17,"Épicerie"),I("Sucre",1,"c. à soupe",.03,"Épicerie")], steps:["Décongeler légèrement les fruits.","Répartir le fromage blanc dans deux bols.","Ajouter fruits et flocons."]},
+      {id:"tartines-confiture-orange", name:"Tartines beurre-confiture & orange", meal:"breakfast", base:"pain", time:5, vegetarian:true, economic:true, allergens:["gluten","lactose"], img:"photo-1490474418585-ba9bad8fd0ea", desc:"Le petit-déjeuner classique, vitaminé avec une orange.", ingredients:[I("Pain",4,"tranches",.4,"Boulangerie"),I("Beurre",20,"g",.18,"Frais"),I("Confiture",2,"c. à soupe",.2,"Épicerie"),I("Oranges",2,"pièces",.7,"Fruits & légumes")], steps:["Griller le pain.","Tartiner de beurre et confiture.","Servir avec des oranges pressées ou en quartiers."]},
+      {id:"riz-au-lait", name:"Riz au lait vanillé", meal:"breakfast", base:"riz", time:30, vegetarian:true, economic:true, allergens:["lactose"], img:"photo-1494390248081-4e521a5940db", desc:"Crémeux et réconfortant, à préparer la veille si besoin.", ingredients:[I("Riz rond",100,"g",.2,"Épicerie"),I("Lait",500,"ml",.55,"Frais"),I("Sucre vanillé",1,"sachet",.14,"Épicerie"),I("Sucre",2,"c. à soupe",.06,"Épicerie")], steps:["Porter le lait à frémissement.","Ajouter le riz et le sucre.","Laisser cuire doucement 25 minutes en remuant."]},
+      {id:"oeufs-brouilles-toast", name:"Œufs brouillés & toasts", meal:"breakfast", base:"oeuf", time:10, vegetarian:true, economic:true, allergens:["oeuf","gluten","lactose"], img:"photo-1482049016688-2d3e1b311543", desc:"Un petit-déjeuner salé riche en protéines.", ingredients:[I("Œufs",4,"pièces",1.28,"Frais"),I("Pain complet",4,"tranches",.55,"Boulangerie"),I("Beurre",10,"g",.09,"Frais"),I("Tomates",1,"pièce",.45,"Fruits & légumes")], steps:["Battre les œufs avec sel et poivre.","Cuire doucement dans le beurre en remuant.","Servir sur les toasts avec des tomates."]},
+      {id:"overnight-oats-pomme", name:"Overnight oats pomme-cannelle", meal:"breakfast", base:"avoine", time:5, vegetarian:true, economic:true, allergens:["gluten","lactose"], img:"photo-1517673132405-a56a62b18caf", desc:"Préparé la veille, prêt à déguster au réveil.", ingredients:[I("Flocons d'avoine",80,"g",.34,"Épicerie"),I("Lait",250,"ml",.33,"Frais"),I("Pommes",1,"pièce",.35,"Fruits & légumes"),I("Yaourt nature",125,"g",.3,"Frais"),I("Cannelle",1,"c. à café",.05,"Épicerie")], steps:["Mélanger flocons, lait et yaourt dans deux bocaux.","Laisser reposer au frais toute la nuit.","Ajouter la pomme râpée et la cannelle."]},
+      {id:"tartines-houmous-concombre", name:"Tartines houmous & concombre", meal:"breakfast", base:"pain", time:6, vegetarian:true, economic:true, allergens:["gluten"], img:"photo-1525351484163-7529414344d8", desc:"Un petit-déjeuner salé, frais et végétal.", ingredients:[I("Pain complet",4,"tranches",.55,"Boulangerie"),I("Houmous (pois chiches)",100,"g",.8,"Frais"),I("Concombre",.5,"pièce",.45,"Fruits & légumes")], steps:["Griller le pain.","Tartiner de houmous.","Garnir de rondelles de concombre."]},
+      {id:"tartines-banane-cacahuete", name:"Tartines banane & beurre de cacahuète", meal:"breakfast", base:"pain", time:5, vegetarian:true, economic:true, allergens:["gluten","arachide"], img:"photo-1490474418585-ba9bad8fd0ea", desc:"Énergétiques et rassasiantes.", ingredients:[I("Pain complet",4,"tranches",.55,"Boulangerie"),I("Bananes",2,"pièces",.56,"Fruits & légumes"),I("Beurre de cacahuète",2,"c. à soupe",.3,"Épicerie")], steps:["Griller le pain.","Tartiner de beurre de cacahuète.","Ajouter les bananes en rondelles."]},
+      {id:"croque-monsieur", name:"Croque-monsieur & salade", meal:"lunch", base:"pain", time:15, vegetarian:false, halal:false, pork:true, economic:true, allergens:["gluten","lactose"], img:"photo-1528735602780-2552fd46c7af", desc:"Le classique du déjeuner, doré et fondant.", ingredients:[I("Pain de mie",4,"tranches",.45,"Boulangerie"),I("Jambon de porc",2,"tranches",1,"Boucherie"),I("Fromage râpé",60,"g",.63,"Frais"),I("Salade",80,"g",.45,"Fruits & légumes")], steps:["Garnir le pain de jambon et de fromage.","Dorer à la poêle ou au four 8 minutes.","Servir avec la salade."]},
+      {id:"croque-dinde-halal", name:"Croque dinde halal & salade", meal:"lunch", base:"pain", time:15, vegetarian:false, economic:false, meat:true, allergens:["gluten","lactose"], img:"photo-1528735602780-2552fd46c7af", halalCert:"Jambon de dinde certifié halal : vérifier le logo sur l'emballage.", desc:"La version halal du croque, tout aussi gourmande.", ingredients:[I("Pain de mie",4,"tranches",.45,"Boulangerie"),I("Jambon de dinde certifié halal",2,"tranches",1.3,"Halal"),I("Fromage râpé",60,"g",.63,"Frais"),I("Salade",80,"g",.45,"Fruits & légumes")], steps:["Garnir le pain de dinde et de fromage.","Dorer à la poêle ou au four 8 minutes.","Servir avec la salade."]},
+      {id:"quiche-courgette", name:"Quiche courgette & fromage", meal:"lunch", base:"farine", time:35, vegetarian:true, economic:false, allergens:["gluten","oeuf","lactose"], img:"photo-1565299624946-b28f40a0ae38", desc:"Une quiche légère qui se réchauffe très bien.", ingredients:[I("Pâte brisée",1,"pièce",.85,"Frais"),I("Œufs",3,"pièces",.96,"Frais"),I("Courgette",1,"pièce",.8,"Fruits & légumes"),I("Crème légère",100,"ml",.45,"Frais"),I("Fromage râpé",40,"g",.42,"Frais")], steps:["Étaler la pâte dans un moule.","Ajouter courgette en rondelles, puis œufs battus avec crème.","Parsemer de fromage et cuire 30 minutes."]},
+      {id:"salade-riz-oeuf", name:"Salade de riz, œuf & maïs", meal:"lunch", base:"riz", time:20, vegetarian:true, economic:true, allergens:["oeuf"], img:"photo-1546069901-ba9599a7e63c", desc:"Un déjeuner froid complet pour la lunch box.", ingredients:[I("Riz",160,"g",.32,"Épicerie"),I("Œufs",2,"pièces",.64,"Frais"),I("Maïs",120,"g",.45,"Épicerie"),I("Tomates",2,"pièces",.9,"Fruits & légumes"),I("Huile d'olive",1,"c. à soupe",.12,"Épicerie")], steps:["Cuire le riz et les œufs durs.","Laisser refroidir puis mélanger avec maïs et tomates.","Assaisonner à l'huile d'olive."]},
+      {id:"quesadillas-haricots", name:"Quesadillas haricots rouges & fromage", meal:"lunch", base:"haricots", time:15, vegetarian:true, economic:true, allergens:["gluten","lactose"], img:"photo-1626700051175-6818013e1d4f", desc:"Croustillantes dehors, fondantes dedans.", ingredients:[I("Tortillas de blé",4,"pièces",1.5,"Boulangerie"),I("Haricots rouges",200,"g",.65,"Épicerie"),I("Fromage râpé",80,"g",.84,"Frais"),I("Maïs",80,"g",.3,"Épicerie")], steps:["Écraser grossièrement les haricots.","Garnir les tortillas avec haricots, maïs et fromage.","Plier et dorer 3 minutes de chaque côté."]},
+      {id:"pizza-margherita", name:"Pizza maison margherita", meal:"lunch", base:"farine", time:25, vegetarian:true, economic:true, allergens:["gluten","lactose"], img:"photo-1565299624946-b28f40a0ae38", desc:"Une pizza maison bien moins chère qu'en livraison.", ingredients:[I("Farine",200,"g",.25,"Épicerie"),I("Levure boulangère",1,"sachet",.12,"Épicerie"),I("Sauce tomate",150,"g",.45,"Épicerie"),I("Mozzarella",125,"g",.7,"Frais"),I("Huile d'olive",1,"c. à soupe",.12,"Épicerie")], steps:["Pétrir farine, levure, eau tiède et huile ; laisser lever 10 minutes.","Étaler, garnir de sauce tomate et mozzarella.","Cuire 12 minutes à 240 °C."]},
+      {id:"salade-pdt-oeuf", name:"Salade de pommes de terre & œufs durs", meal:"lunch", base:"pdt", time:25, vegetarian:true, economic:true, allergens:["oeuf"], img:"photo-1540420773420-3366772f4999", desc:"Simple, rassasiante et très peu chère.", ingredients:[I("Pommes de terre",450,"g",.62,"Fruits & légumes"),I("Œufs",2,"pièces",.64,"Frais"),I("Cornichons",40,"g",.2,"Épicerie"),I("Huile d'olive",1,"c. à soupe",.12,"Épicerie")], steps:["Cuire pommes de terre et œufs.","Couper en morceaux avec les cornichons.","Assaisonner d'huile, sel et poivre."]},
+      {id:"sandwich-thon-crudites", name:"Sandwich thon-crudités", meal:"lunch", base:"poisson", time:10, vegetarian:false, economic:true, allergens:["gluten","poisson","oeuf"], img:"photo-1528735602780-2552fd46c7af", desc:"Un déjeuner express à emporter.", ingredients:[I("Baguette",1,"pièce",.6,"Boulangerie"),I("Thon en boîte",100,"g",.9,"Épicerie"),I("Tomates",1,"pièce",.45,"Fruits & légumes"),I("Salade",40,"g",.25,"Fruits & légumes"),I("Mayonnaise",1,"c. à soupe",.08,"Épicerie")], steps:["Couper la baguette en deux portions.","Mélanger le thon avec la mayonnaise.","Garnir de thon, tomates et salade."]},
+      {id:"wrap-houmous-crudites", name:"Wrap houmous & crudités", meal:"lunch", base:"pain", time:10, vegetarian:true, economic:true, allergens:["gluten"], img:"photo-1626700051175-6818013e1d4f", desc:"Végétal, croquant et prêt en dix minutes.", ingredients:[I("Tortillas de blé",2,"pièces",.75,"Boulangerie"),I("Houmous (pois chiches)",100,"g",.8,"Frais"),I("Carottes",2,"pièces",.35,"Fruits & légumes"),I("Concombre",.5,"pièce",.45,"Fruits & légumes")], steps:["Râper les carottes et couper le concombre.","Tartiner les tortillas de houmous.","Garnir de crudités et rouler."]},
+      {id:"shakshuka", name:"Shakshuka œufs & tomates", meal:"lunch", base:"oeuf", time:20, vegetarian:true, economic:true, allergens:["oeuf","gluten"], img:"photo-1546833999-b9f581a1996d", desc:"Des œufs pochés dans une sauce tomate parfumée.", ingredients:[I("Œufs",4,"pièces",1.28,"Frais"),I("Tomates concassées",250,"g",.6,"Épicerie"),I("Poivron",1,"pièce",.7,"Fruits & légumes"),I("Oignon",1,"pièce",.22,"Fruits & légumes"),I("Pain",2,"tranches",.3,"Boulangerie"),I("Cumin",1,"c. à café",.08,"Épicerie")], steps:["Faire revenir oignon et poivron.","Ajouter tomates et cumin, mijoter 8 minutes.","Casser les œufs dessus, couvrir et cuire 5 minutes."]},
+      {id:"soupe-legumes-croutons", name:"Soupe de légumes & croûtons", meal:"lunch", base:"soupe", time:25, vegetarian:true, economic:true, allergens:["gluten"], img:"photo-1547592180-85f173990554", desc:"Une soupe maison réconfortante pour moins de 2 €.", ingredients:[I("Pommes de terre",300,"g",.42,"Fruits & légumes"),I("Carottes",2,"pièces",.35,"Fruits & légumes"),I("Poireaux",2,"pièces",.7,"Fruits & légumes"),I("Bouillon de légumes",1,"cube",.12,"Épicerie"),I("Pain",2,"tranches",.3,"Boulangerie")], steps:["Couper les légumes et les cuire 20 minutes dans l'eau avec le bouillon.","Mixer.","Servir avec des croûtons dorés."]},
+      {id:"bowl-poulet-halal", name:"Bowl poulet halal, riz & maïs", meal:"lunch", base:"poulet", time:20, vegetarian:false, economic:false, meat:true, allergens:[], img:"photo-1512621776951-a57141f2eefd", halalCert:"Poulet certifié halal : vérifier le logo de certification sur l'emballage.", desc:"Un bol équilibré, protéiné et coloré.", ingredients:[I("Blanc de poulet certifié halal",170,"g",2,"Halal"),I("Riz",150,"g",.3,"Épicerie"),I("Maïs",100,"g",.38,"Épicerie"),I("Carottes",2,"pièces",.35,"Fruits & légumes"),I("Paprika",1,"c. à café",.07,"Épicerie")], steps:["Cuire le riz.","Saisir le poulet en dés avec le paprika.","Assembler dans un bol avec maïs et carottes râpées."]},
+      {id:"pates-carbonara", name:"Pâtes carbonara", meal:"dinner", base:"pates", time:18, vegetarian:false, halal:false, pork:true, economic:true, allergens:["gluten","oeuf","lactose"], img:"photo-1612874742237-6526221588e3", desc:"Crémeuses et rapides, avec des lardons.", ingredients:[I("Pâtes",200,"g",.36,"Épicerie"),I("Lardons",100,"g",1.1,"Boucherie"),I("Œufs",2,"pièces",.64,"Frais"),I("Crème légère",80,"ml",.35,"Frais")], steps:["Cuire les pâtes.","Dorer les lardons puis mélanger œufs et crème.","Mélanger le tout hors du feu."]},
+      {id:"saucisses-volaille-pdt", name:"Saucisses de volaille halal & pommes de terre", meal:"dinner", base:"pdt", time:30, vegetarian:false, economic:false, meat:true, allergens:[], img:"photo-1544025162-d76694265947", halalCert:"Saucisses de volaille certifiées halal : vérifier le logo sur l'emballage.", desc:"Un plat de bistrot simple et copieux.", ingredients:[I("Saucisses de volaille certifiées halal",4,"pièces",2.4,"Halal"),I("Pommes de terre",500,"g",.69,"Fruits & légumes"),I("Oignon",1,"pièce",.22,"Fruits & légumes"),I("Huile d'olive",1,"c. à soupe",.12,"Épicerie")], steps:["Couper les pommes de terre en dés et les rôtir à la poêle.","Ajouter l'oignon puis les saucisses.","Cuire 20 minutes en remuant."]},
+      {id:"hachis-parmentier-halal", name:"Hachis parmentier halal", meal:"dinner", base:"pdt", time:40, vegetarian:false, economic:false, meat:true, allergens:["lactose"], img:"photo-1544025162-d76694265947", halalCert:"Bœuf haché certifié halal : vérifier la certification sur l'emballage.", desc:"Le grand classique réconfortant, version halal.", ingredients:[I("Bœuf haché certifié halal",200,"g",2.6,"Halal"),I("Pommes de terre",500,"g",.69,"Fruits & légumes"),I("Lait",100,"ml",.14,"Frais"),I("Beurre",20,"g",.18,"Frais"),I("Oignon",1,"pièce",.22,"Fruits & légumes")], steps:["Cuire et écraser les pommes de terre avec lait et beurre.","Faire revenir viande et oignon.","Superposer viande puis purée et gratiner 15 minutes."]},
+      {id:"gratin-chou-fleur", name:"Gratin de chou-fleur", meal:"dinner", base:"legumes", time:35, vegetarian:true, economic:true, allergens:["gluten","lactose"], img:"photo-1625938144755-652e08e359b7", desc:"Un gratin de légumes doux et fondant.", ingredients:[I("Chou-fleur",1,"pièce",1.4,"Fruits & légumes"),I("Fromage râpé",60,"g",.63,"Frais"),I("Lait",200,"ml",.25,"Frais"),I("Farine",20,"g",.05,"Épicerie"),I("Beurre",20,"g",.18,"Frais")], steps:["Cuire le chou-fleur 10 minutes.","Préparer une béchamel avec beurre, farine et lait.","Napper, parsemer de fromage et gratiner 15 minutes."]},
+      {id:"merlu-riz-haricots", name:"Merlu, riz & haricots verts", meal:"dinner", base:"poisson", time:22, vegetarian:false, economic:false, allergens:["poisson"], img:"photo-1467003909585-2f8a72700288", desc:"Un dîner léger et équilibré.", ingredients:[I("Filets de merlu",220,"g",2.1,"Poisson"),I("Riz",150,"g",.3,"Épicerie"),I("Haricots verts",250,"g",.9,"Surgelés"),I("Citron",.5,"pièce",.22,"Fruits & légumes")], steps:["Cuire le riz et les haricots verts.","Cuire le poisson à la poêle 3 minutes par face.","Servir avec du citron."]},
+      {id:"tajine-poulet-halal", name:"Tajine de poulet halal & semoule", meal:"dinner", base:"semoule", time:35, vegetarian:false, economic:false, meat:true, allergens:["gluten"], img:"photo-1579027989536-b7b1f875659b", halalCert:"Poulet certifié halal : vérifier le logo de certification sur l'emballage.", desc:"Sucré-salé, parfumé et réconfortant.", ingredients:[I("Blanc de poulet certifié halal",220,"g",2.65,"Halal"),I("Semoule",160,"g",.38,"Épicerie"),I("Abricots secs",60,"g",.6,"Épicerie"),I("Oignon",1,"pièce",.22,"Fruits & légumes"),I("Ras el-hanout",1,"c. à café",.08,"Épicerie")], steps:["Faire revenir oignon et poulet avec les épices.","Ajouter abricots et un peu d'eau, mijoter 25 minutes.","Servir sur la semoule."]},
+      {id:"riz-cantonais-veg", name:"Riz cantonais végétarien", meal:"dinner", base:"riz", time:20, vegetarian:true, economic:true, allergens:["oeuf","gluten"], img:"photo-1512058564366-18510be2db19", desc:"Un riz sauté rapide aux petits légumes.", ingredients:[I("Riz",150,"g",.3,"Épicerie"),I("Œufs",2,"pièces",.64,"Frais"),I("Petits pois carottes",200,"g",.55,"Surgelés"),I("Sauce soja",1,"c. à soupe",.1,"Épicerie")], steps:["Cuire le riz et le laisser tiédir.","Brouiller les œufs puis ajouter les légumes.","Ajouter le riz et la sauce soja, sauter 5 minutes."]},
+      {id:"gnocchis-tomate-mozza", name:"Gnocchis tomate-mozzarella", meal:"dinner", base:"pates", time:15, vegetarian:true, economic:true, allergens:["gluten","lactose"], img:"photo-1473093295043-cdd812d0e601", desc:"Rapides, fondants et très réconfortants.", ingredients:[I("Gnocchis",300,"g",.85,"Épicerie"),I("Sauce tomate",200,"g",.55,"Épicerie"),I("Mozzarella",125,"g",.7,"Frais")], steps:["Cuire les gnocchis jusqu'à ce qu'ils remontent.","Les mélanger à la sauce tomate.","Ajouter la mozzarella et gratiner quelques minutes."]},
+      {id:"burger-maison-halal", name:"Burger maison halal", meal:"dinner", base:"pain", time:25, vegetarian:false, economic:false, meat:true, allergens:["gluten","lactose"], img:"photo-1568901346375-23c9450c58cd", halalCert:"Bœuf haché certifié halal : vérifier la certification sur l'emballage.", desc:"Un burger généreux à faire soi-même.", ingredients:[I("Pains à burger",2,"pièces",.9,"Boulangerie"),I("Bœuf haché certifié halal",200,"g",2.6,"Halal"),I("Salade",40,"g",.25,"Fruits & légumes"),I("Tomates",1,"pièce",.45,"Fruits & légumes"),I("Fromage râpé",30,"g",.32,"Frais")], steps:["Former deux steaks et les cuire 4 minutes par face.","Toaster les pains.","Monter les burgers avec salade, tomate et fromage."]},
+      {id:"ratatouille-riz", name:"Ratatouille & riz", meal:"dinner", base:"legumes", time:35, vegetarian:true, economic:true, allergens:[], img:"photo-1540420773420-3366772f4999", desc:"Un plat d'été économique et plein de saveurs.", ingredients:[I("Aubergine",1,"pièce",.9,"Fruits & légumes"),I("Courgette",1,"pièce",.8,"Fruits & légumes"),I("Poivron",1,"pièce",.7,"Fruits & légumes"),I("Tomates concassées",250,"g",.6,"Épicerie"),I("Oignon",1,"pièce",.22,"Fruits & légumes"),I("Riz",150,"g",.3,"Épicerie")], steps:["Couper les légumes en dés.","Les faire revenir puis ajouter la tomate et mijoter 25 minutes.","Servir sur le riz."]},
+      {id:"galettes-pdt-salade", name:"Galettes de pommes de terre & salade", meal:"dinner", base:"pdt", time:25, vegetarian:true, economic:true, allergens:["oeuf","gluten"], img:"photo-1510693206972-df098062cb71", desc:"Croustillantes, simples et peu chères.", ingredients:[I("Pommes de terre",500,"g",.69,"Fruits & légumes"),I("Œufs",1,"pièce",.32,"Frais"),I("Farine",30,"g",.05,"Épicerie"),I("Salade",80,"g",.45,"Fruits & légumes")], steps:["Râper les pommes de terre et bien les essorer.","Mélanger avec l'œuf et la farine.","Cuire en galettes 4 minutes par face ; servir avec la salade."]},
+      {id:"spaghetti-bolognaise-halal", name:"Spaghetti bolognaise halal", meal:"dinner", base:"pates", time:25, vegetarian:false, economic:false, meat:true, allergens:["gluten"], img:"photo-1621996346565-e3dbc646d9a9", halalCert:"Bœuf haché certifié halal : vérifier la certification sur l'emballage.", desc:"Le dîner préféré de toute la famille.", ingredients:[I("Spaghetti",200,"g",.36,"Épicerie"),I("Bœuf haché certifié halal",180,"g",2.3,"Halal"),I("Sauce tomate",250,"g",.72,"Épicerie"),I("Oignon",1,"pièce",.22,"Fruits & légumes"),I("Carottes",1,"pièce",.18,"Fruits & légumes")], steps:["Faire revenir oignon, carotte et viande.","Ajouter la sauce tomate et mijoter 15 minutes.","Servir sur les spaghetti."]},
+      {id:"curry-epinards-pois-chiches", name:"Curry d'épinards & pois chiches", meal:"dinner", base:"legumineuses", time:22, vegetarian:true, economic:true, allergens:[], img:"photo-1565557623262-b51c2513a641", desc:"Un curry végétal onctueux au lait de coco.", ingredients:[I("Pois chiches",220,"g",.72,"Épicerie"),I("Épinards surgelés",250,"g",.75,"Surgelés"),I("Lait de coco",120,"ml",.62,"Épicerie"),I("Riz",150,"g",.3,"Épicerie"),I("Curry",1,"c. à café",.08,"Épicerie")], steps:["Cuire le riz.","Mijoter pois chiches, épinards, coco et curry 12 minutes.","Servir sur le riz."]},
+      {id:"wok-nouilles-legumes", name:"Wok de nouilles aux légumes & œuf", meal:"dinner", base:"nouilles", time:18, vegetarian:true, economic:true, allergens:["gluten","oeuf"], img:"photo-1582878826629-29b7ad1cdc43", desc:"Un sauté rapide façon asiatique.", ingredients:[I("Nouilles",200,"g",.6,"Épicerie"),I("Carottes",2,"pièces",.35,"Fruits & légumes"),I("Chou blanc",200,"g",.4,"Fruits & légumes"),I("Œufs",2,"pièces",.64,"Frais"),I("Sauce soja",1,"c. à soupe",.1,"Épicerie")], steps:["Cuire les nouilles.","Sauter les légumes en lanières, ajouter les œufs brouillés.","Mélanger avec les nouilles et la sauce soja."]},
+      {id:"poulet-roti-halal-carottes", name:"Poulet rôti halal & carottes", meal:"dinner", base:"poulet", time:35, vegetarian:false, economic:false, meat:true, allergens:[], img:"photo-1598103442097-8b74394b95c6", halalCert:"Poulet certifié halal : vérifier le logo de certification sur l'emballage.", desc:"Des cuisses de poulet dorées au four avec des légumes.", ingredients:[I("Cuisses de poulet certifiées halal",4,"pièces",3.2,"Halal"),I("Pommes de terre",400,"g",.55,"Fruits & légumes"),I("Carottes",3,"pièces",.52,"Fruits & légumes"),I("Huile d'olive",1,"c. à soupe",.12,"Épicerie")], steps:["Disposer poulet et légumes dans un plat avec huile et sel.","Enfourner 35 minutes à 200 °C.","Servir chaud avec le jus de cuisson."]},
+      {id:"pates-brocoli-cremeuses", name:"Pâtes crémeuses au brocoli", meal:"dinner", base:"pates", time:20, vegetarian:true, economic:true, allergens:["gluten","lactose"], img:"photo-1473093295043-cdd812d0e601", desc:"Un plat de pâtes végétarien et réconfortant.", ingredients:[I("Pâtes",200,"g",.36,"Épicerie"),I("Brocoli",300,"g",.9,"Fruits & légumes"),I("Crème légère",100,"ml",.45,"Frais"),I("Fromage râpé",40,"g",.42,"Frais"),I("Ail",1,"gousse",.08,"Fruits & légumes")], steps:["Cuire les pâtes avec le brocoli en fin de cuisson.","Chauffer crème et ail.","Mélanger le tout et parsemer de fromage."]}
+    ].map(mk));
+
+    /* ---- Build baseMap from all recipes ---- */
+    const baseMap = {};
+    recipes.forEach(r => {
+      if(!baseMap[r.id]) baseMap[r.id] = r.base || r.id;
+    });
+    recipes.forEach(r => { r.base = baseMap[r.id] || r.id; });
+
+    /* ---- Build familyMap: which family each recipe belongs to per meal ---- */
+    const familyMap = {};
+    Object.entries(ingredientFamilies).forEach(([meal, families]) => {
+      Object.entries(families).forEach(([family, ids]) => {
+        ids.forEach(id => {
+          if(!familyMap[meal]) familyMap[meal] = {};
+          familyMap[meal][id] = family;
+        });
+      });
+    });
+    // Fill missing recipes
+    recipes.forEach(r => {
+      if(!familyMap[r.meal]) familyMap[r.meal] = {};
+      if(!familyMap[r.meal][r.id]) familyMap[r.meal][r.id] = r.base || r.id;
+    });
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    const byId = id => recipes.find(r => r.id === id);
+
+    function escapeHtml(value){
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[char]));
+    }
+
+    function normalizeFood(value){
+      return String(value || "")
+        .replace(/œ/g, "oe").replace(/Œ/g, "oe")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().trim();
+    }
+
+    function cleanText(value){
+      return normalizeFood(value).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function loadDisliked(){
+      try{
+        const parsed = JSON.parse(localStorage.getItem("menumalin_disliked") || "[]");
+        if(!Array.isArray(parsed)) return [];
+        const list = parsed.map(item => String(item).trim()).filter(Boolean);
+        return list.filter((food, index, arr) =>
+          arr.findIndex(other => normalizeFood(other) === normalizeFood(food)) === index
+        );
+      }catch{ return []; }
+    }
+
+    function loadSaved(){
+      try{
+        const parsed = JSON.parse(localStorage.getItem("menumalin_saved") || "[]");
+        return new Set(Array.isArray(parsed) ? parsed.filter(id => typeof id === "string") : []);
+      }catch{ return new Set(); }
+    }
+
+    function loadAvoid(){
+      try{
+        const parsed = JSON.parse(localStorage.getItem("menumalin_recent") || "[]");
+        return new Set(Array.isArray(parsed) ? parsed.filter(id => typeof id === "string") : []);
+      }catch{ return new Set(); }
+    }
+
+    function persistDisliked(){
+      try{ localStorage.setItem("menumalin_disliked", JSON.stringify(state.dislikedFoods)); }catch{}
+    }
+
+    function persistSaved(){
+      try{ localStorage.setItem("menumalin_saved", JSON.stringify([...saved])); }catch{}
+    }
+
+    function persistAvoid(ids){
+      try{ localStorage.setItem("menumalin_recent", JSON.stringify([...ids])); }catch{}
+    }
+
+    let saved = loadSaved();
+    let avoidIds = loadAvoid();
+    let state = {
+      budget:20, people:1, store:"Lidl", diet:"classique",
+      filters:[], allergies:[], preferences:"",
+      dislikedFoods:loadDisliked(), plan:{}
+    };
+
+    function money(n){ return `${(Math.round(n*100)/100).toFixed(2).replace(".",",")} €`; }
+    function baseCost(recipe){ return recipe.ingredients.reduce((s,i)=>s+i.price,0); }
+    function quantityScale(){ return Math.max(1,state.people) / 2; }
+    function costScale(){
+      const groupDiscount = state.people >= 5 ? .9 : state.people >= 3 ? .94 : 1;
+      return quantityScale() * (storeMultipliers[state.store] || 1) * groupDiscount;
+    }
+    function recipeCost(recipe){ return baseCost(recipe) * costScale(); }
+    function perPerson(recipe){ return recipeCost(recipe) / Math.max(1,state.people); }
+
+    function getInputs(){
+      let b = parseFloat($("#budget").value || 20);
+      if(!Number.isFinite(b) || b < 20){ b = 20; $("#budget").value = 20; }
+      state.budget = b;
+      state.people = Math.min(8, Math.max(1, parseInt($("#people").value || 1, 10) || 1));
+      state.store = $("#store").value;
+      state.diet = $("#diet").value;
+      state.filters = $$(".filter:checked").map(x=>x.value);
+      state.allergies = $$(".allergy:checked").map(x=>x.value);
+      state.preferences = $("#preferences").value.trim().toLowerCase();
+      if(state.diet === "halal" && !state.filters.includes("halal")) state.filters.push("halal");
+      if(state.diet === "vegetarien" && !state.filters.includes("vegetarien")) state.filters.push("vegetarien");
+    }
+
+    const foodSynonyms = {
+      "epices fortes":["piment","chili","curry","ras el hanout","cumin","harissa"],
+      "epices":["piment","chili","curry","ras el hanout","cumin","cannelle","paprika"],
+      "fruits de mer":["crevette","moule","calamar","huitre"],
+      "mollusques":["moule","huitre","calamar"],
+      "poisson":["colin","merlu","thon","saumon","cabillaud","sardine"],
+      "viande":["poulet","boeuf","dinde","jambon","lardon","saucisse","steak"],
+      "porc":["jambon de porc","lardon"],
+      "fromage":["feta","mozzarella","parmesan","chevre"],
+      "produits laitiers":["lait","yaourt","fromage","creme","beurre","feta","mozzarella"],
+      "legumineuses":["lentille","pois chiche","haricots rouges","falafel","houmous"],
+      "pois chiches":["houmous","falafel"],
+      "pates":["spaghetti","nouilles"],
+      "pain":["baguette","tortilla","pain de mie","pain complet","pain rassis","pain a burger"],
+      "tomate":["sauce tomate","tomates concassees"]
+    };
+
+    function recipeSearchText(recipe){
+      return cleanText([recipe.name, ...recipe.ingredients.map(i=>i.name)].join(" | "));
+    }
+
+    function textHasTerm(text, term){
+      let t = cleanText(term);
+      if(!t) return false;
+      if(t.length > 4 && /[sx]$/.test(t)) t = t.slice(0,-1);
+      const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp("(^|[^a-z0-9])" + escaped + "(s|x)?(?![a-z0-9])").test(text);
+    }
+
+    function recipeMatchesFood(recipe, food){
+      const text = recipeSearchText(recipe);
+      const key = cleanText(food);
+      if(!key) return false;
+      const variants = [key, ...(foodSynonyms[key] || [])];
+      return variants.some(v => textHasTerm(text, v));
+    }
+
+    function cleanPreferenceTerm(raw){
+      return cleanText(raw)
+        .replace(/^(je n aime pas|j aime pas|je deteste|pas de|pas d|sans|eviter|evite)\s+/, "")
+        .replace(/^(les|des|le|la|l|du|de la|de l|de|d|un|une)\s+/, "")
+        .trim();
+    }
+
+    function preferenceTerms(){
+      if(!state.preferences) return [];
+      return state.preferences.split(/[,;\n]+|\bet\b/).map(cleanPreferenceTerm).filter(Boolean);
+    }
+
+    function preferenceBlocks(recipe){
+      const terms = preferenceTerms();
+      if(!terms.length) return false;
+      return terms.some(term => recipeMatchesFood(recipe, term));
+    }
+
+    function containsDislikedFood(recipe){
+      if(!state.dislikedFoods.length) return false;
+      return state.dislikedFoods.some(food => recipeMatchesFood(recipe, food));
+    }
+
+    function allowed(recipe, meal = null, relax = false){
+      if(meal && recipe.meal !== meal) return false;
+      if(containsDislikedFood(recipe)) return false;
+      if(!relax){
+        if(state.diet === "halal" && !recipe.halal) return false;
+        if(state.diet === "vegetarien" && !recipe.vegetarian) return false;
+        if(state.diet === "sansporc" && recipe.pork) return false;
+        if(state.filters.includes("halal") && !recipe.halal) return false;
+        if(state.filters.includes("vegetarien") && !recipe.vegetarian) return false;
+        if(state.filters.includes("rapide") && recipe.time > 20) return false;
+        if(state.filters.includes("economique") && !recipe.economic) return false;
+      }else{
+        if(state.diet === "halal" && !recipe.halal) return false;
+        if(state.diet === "vegetarien" && !recipe.vegetarian) return false;
+        if(state.diet === "sansporc" && recipe.pork) return false;
+        if(state.filters.includes("halal") && !recipe.halal) return false;
+        if(state.filters.includes("vegetarien") && !recipe.vegetarian) return false;
+      }
+      if(recipe.allergens.some(a => state.allergies.includes(a))) return false;
+      if(preferenceBlocks(recipe)) return false;
+      return true;
+    }
+
+    function planIds(){
+      const ids = new Set();
+      days.forEach(day => MEALS.forEach(meal => {
+        const id = state.plan[day]?.[meal];
+        if(id && byId(id)) ids.add(id);
+      }));
+      return ids;
+    }
+
+    function planUses(id){
+      let n = 0;
+      days.forEach(day => MEALS.forEach(meal => { if(state.plan[day]?.[meal] === id) n++; }));
+      return n;
+    }
+
+    /* ---- FAMILY-BASED VARIETY: get used families for a meal type ---- */
+    function getUsedFamilies(meal, day){
+      const families = new Set();
+      days.forEach((d, di) => {
+        // Only look at days we've already filled (before current day)
+        if(day && di >= days.indexOf(day)) return;
+        MEALS.forEach(m => {
+          if(m !== meal) return;
+          const id = state.plan[d]?.[m];
+          if(!id) return;
+          const fam = familyMap[meal]?.[id];
+          if(fam) families.add(fam);
+        });
+      });
+      return families;
+    }
+
+    /* ---- Get recent IDs from the previous plan (avoidIds) ---- */
+    function getRecentIds(){
+      return avoidIds;
+    }
+
+    /* ---- CORE SELECTION: enforce MAX 1 per family per meal per week ---- */
+    function chooseRecipe(meal, usedFamilies, usedIds, day){
+      // 1. Get all candidates
+      let candidates = recipes.filter(r => allowed(r, meal, false));
+      if(!candidates.length) candidates = recipes.filter(r => allowed(r, meal, true));
+      if(!candidates.length) return null;
+
+      // 2. Filter: each family max 1 per meal per week
+      const familyCount = {};
+      candidates = candidates.filter(r => {
+        const fam = familyMap[meal]?.[r.id] || r.base;
+        const count = (familyCount[fam] || 0) + 1;
+        // If this family already used twice in the plan, exclude
+        if(count > 2) return false;
+        familyCount[fam] = count;
+        return true;
+      });
+
+      // 3. Score each candidate
+      const target = state.budget / 21;
+      const recentIds = getRecentIds();
+      const dIdx = day ? days.indexOf(day) : -1;
+
+      // Neighbor families (same day other meals, previous day same meal)
+      const neighborFamilies = new Set();
+      if(dIdx >= 0){
+        MEALS.forEach(m => {
+          if(m === meal) return;
+          const nid = state.plan[day]?.[m];
+          if(nid){
+            const nf = familyMap[meal]?.[nid] || byId(nid)?.base;
+            if(nf) neighborFamilies.add(nf);
+          }
+        });
+        if(dIdx > 0){
+          const prev = state.plan[days[dIdx-1]]?.[meal];
+          if(prev){
+            const pf = familyMap[meal]?.[prev] || byId(prev)?.base;
+            if(pf) neighborFamilies.add(pf);
+          }
+        }
+      }
+
+      const scored = candidates.map(r => {
+        let s = 0;
+        const fam = familyMap[meal]?.[r.id] || r.base;
+
+        // Heavy penalty if same family as today's other meals
+        if(neighborFamilies.has(fam) && fam) s += 25;
+
+        // Heavy penalty if same ID already used in this plan (max 2 allowed)
+        const useCount = planUses(r.id);
+        s += useCount * 40; // was 12, now 40 - very strong variety enforcement
+
+        // Penalty if recipe was in the previous plan
+        if(recentIds.has(r.id)) s += 8;
+
+        // Soft budget penalty
+        const cost = recipeCost(r);
+        s += Math.max(0, cost - target) * 1.2;
+
+        // Small random factor for variety within similar candidates
+        s += Math.random() * 3;
+
+        return {r, s, fam};
+      });
+
+      scored.sort((a,b) => a.s - b.s);
+
+      // Pick the best candidate
+      const pick = scored[0]?.r;
+      if(!pick) return null;
+
+      return pick.id;
+    }
+
+    function countPlanMeals(){
+      return days.reduce((total, day) => {
+        return total + MEALS.filter(meal => {
+          const id = state.plan[day]?.[meal];
+          return id && byId(id);
+        }).length;
+      }, 0);
+    }
+
+    function syncPlanWithConstraints(){
+      if(!Object.keys(state.plan).length) return;
+      days.forEach(day=>{
+        if(!state.plan[day]) state.plan[day] = {};
+        MEALS.forEach(meal=>{
+          const id = state.plan[day]?.[meal];
+          const recipe = id ? byId(id) : null;
+          if(recipe && allowed(recipe, meal, false)) return;
+          if(id) delete state.plan[day][meal];
+          const usedFamilies = getUsedFamilies(meal, day);
+          const usedIds = planIds();
+          const replacement = chooseRecipe(meal, usedFamilies, usedIds, day);
+          if(replacement) state.plan[day][meal] = replacement;
+        });
+      });
+    }
+
+    function generatePlan(){
+      getInputs();
+
+      // Save previous plan for avoidIds
+      const previous = planIds();
+      if(previous.size) avoidIds = previous;
+
+      state.plan = {};
+
+      // Pre-calculate used families per meal from previous selections in this run
+      const usedFamiliesPerMeal = {
+        breakfast: new Set(),
+        lunch: new Set(),
+        dinner: new Set()
+      };
+
+      days.forEach(day => {
+        state.plan[day] = {};
+        MEALS.forEach(meal => {
+          const usedFamilies = new Set(usedFamiliesPerMeal[meal]);
+          const usedIds = planIds();
+          const id = chooseRecipe(meal, usedFamilies, usedIds, day);
+          if(id){
+            state.plan[day][meal] = id;
+            // Track family usage
+            const fam = familyMap[meal]?.[id] || byId(id)?.base;
+            if(fam) usedFamiliesPerMeal[meal].add(fam);
+          }
+        });
+      });
+
+      optimizeBudget();
+      persistAvoid(planIds());
+      renderAll();
+      showView("menus");
+
+      const missing = 21 - countPlanMeals();
+      if(missing > 0){
+        showToast(`${missing} repas n'ont pas de recette compatible. Retirez un aliment ou élargissez vos filtres.`);
+      }else{
+        const unique = [...new Set(Object.values(state.plan).flatMap(d => Object.values(d)))].length;
+        showToast(`Nouveau menu : ${unique} recettes différentes sur 21 repas.`);
+      }
+    }
+
+    function optimizePass(relax){
+      let guard = 0;
+      while(planTotal() > state.budget && guard < 250){
+        guard++;
+        const slots = [];
+        days.forEach(day => MEALS.forEach(meal => {
+          const cur = byId(state.plan[day]?.[meal]);
+          if(cur) slots.push({day, meal, cur, cost: recipeCost(cur)});
+        }));
+        slots.sort((a,b) => b.cost - a.cost);
+        let changed = false;
+        for(const s of slots){
+          const cheaper = recipes.filter(r =>
+            allowed(r, s.meal, relax) && r.id !== s.cur.id && recipeCost(r) < s.cost - 0.01
+          );
+          if(!cheaper.length) continue;
+          // Prefer variety: unused recipes first
+          const unused = cheaper.filter(r => planUses(r.id) === 0);
+          const pool = (unused.length ? unused : cheaper)
+            .sort((a,b) => recipeCost(b) - recipeCost(a))
+            .slice(0, 8);
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.plan[s.day][s.meal] = pick.id;
+          changed = true;
+          break;
+        }
+        if(!changed) break;
+      }
+    }
+
+    function optimizeBudget(){
+      optimizePass(false);
+      if(planTotal() > state.budget) optimizePass(true);
+    }
+
+    function replaceRecipe(day, meal, currentId){
+      getInputs();
+      const current = byId(currentId);
+      if(!current) return;
+      let candidates = recipes.filter(r => allowed(r, meal, false) && r.id !== currentId);
+      if(!candidates.length) candidates = recipes.filter(r => allowed(r, meal, true) && r.id !== currentId);
+      if(!candidates.length){
+        showToast("Aucune alternative compatible.");
+        return;
+      }
+      // Prefer variety: unused, different family
+      const currentFam = familyMap[meal]?.[currentId] || current.base;
+      const unused = candidates.filter(r => planUses(r.id) === 0);
+      const differentFamily = candidates.filter(r => {
+        const fam = familyMap[meal]?.[r.id] || r.base;
+        return fam !== currentFam;
+      });
+      let pool = unused.length ? unused : candidates;
+      if(differentFamily.length) pool = differentFamily;
+      const currentCost = recipeCost(current);
+      const total = planTotal();
+      const fits = pool.filter(r => total - currentCost + recipeCost(r) <= state.budget);
+      if(fits.length) pool = fits;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      state.plan[day][meal] = pick.id;
+      persistAvoid(planIds());
+      renderAll();
+      closeModal();
+    }
+
+    function renderWeek(){
+      const grid = $("#weekGrid");
+      if(!Object.keys(state.plan).length){
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">Aucun planning pour le moment. Cliquez sur "Générer ma semaine".</div>`;
+        return;
+      }
+      grid.innerHTML = days.map(day=>`
+        <div class="day">
+          <h3>${day}</h3>
+          ${MEALS.map(meal=>{
+            const id = state.plan[day]?.[meal];
+            const r = id ? byId(id) : null;
+            if(!r){
+              return `<div class="meal meal-empty"><div class="meal-body"><div class="meal-type">${mealLabels[meal]}</div><p>Aucune recette compatible.</p></div></div>`;
+            }
+            return `
+              <div class="meal">
+                <img src="${r.image}" alt="${escapeHtml(r.name)}" loading="lazy" onerror="imgFallback(this)">
+                <div class="meal-body">
+                  <div class="meal-type">${mealLabels[meal]}</div>
+                  <div class="meal-name">${r.name}</div>
+                  <div class="meta">
+                    <span class="pill">${Math.round(r.time)} min</span>
+                    <span class="pill beige">${money(recipeCost(r))}</span>
+                    ${r.halal ? `<span class="pill">Halal OK</span>` : ``}
+                    ${r.vegetarian ? `<span class="pill">Végé</span>` : ``}
+                  </div>
+                  <div class="meal-actions">
+                    <button class="btn small ghost" onclick="openRecipe('${r.id}','${day}','${meal}')">Détails</button>
+                    <button class="btn small" onclick="replaceRecipe('${day}','${meal}','${r.id}')">Remplacer</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderBudget(){
+      const total = planTotal();
+      const hasPlan = Object.keys(state.plan).length > 0;
+      const pct = state.budget ? Math.min(140, total / state.budget * 100) : 0;
+      const unique = [...new Set(Object.values(state.plan).flatMap(d => Object.values(d)))].length;
+      $("#budgetTitle").textContent = `Budget : ${money(state.budget)} • ${state.people} personne(s)`;
+      $("#budgetBar").style.width = `${Math.min(100,pct)}%`;
+      $("#budgetBar").classList.toggle("over", total > state.budget);
+      const diff = state.budget - total;
+      $("#budgetText").textContent = !hasPlan
+        ? "Générez un menu pour afficher le coût estimé."
+        : total ? `Coût estimé : ${money(total)} — ${diff >= 0 ? "reste " + money(diff) : "dépassement de " + money(Math.abs(diff))} • ${unique} recettes différentes.` : "Aucune recette compatible.";
+      $("#storeNotice").textContent = `Magasin : ${state.store} • multiplicateur prix ${((storeMultipliers[state.store]||1)*100).toFixed(0)} %`;
+      $("#statBudget").textContent = money(state.budget);
+      $("#statTotal").textContent = money(total);
+      $("#statPeople").textContent = state.people;
+      $("#statMeals").textContent = countPlanMeals();
+      $("#shopTotal").textContent = money(total);
+      $("#shopRemain").textContent = (state.budget-total) >= 0 ? money(state.budget-total) : "-" + money(total-state.budget);
+    }
+
+    function recipeCard(r){
+      return `
+        <article class="card recipe-card">
+          <img src="${r.image}" alt="${escapeHtml(r.name)}" loading="lazy" onerror="imgFallback(this)">
+          <div class="recipe-content">
+            <div class="meta">
+              <span class="pill">${mealLabels[r.meal]}</span>
+              <span class="pill beige">${money(recipeCost(r))}</span>
+              <span class="pill">${r.time} min</span>
+            </div>
+            <h3>${r.name}</h3>
+            <p>${r.desc}</p>
+            <div class="meta">
+              ${r.economic ? `<span class="pill">Économique</span>` : ``}
+              ${r.halal ? `<span class="pill">Halal compatible</span>` : ``}
+              ${r.vegetarian ? `<span class="pill">Végétarien</span>` : ``}
+              ${r.allergens.length ? `<span class="pill red">Allergènes : ${r.allergens.join(", ")}</span>` : `<span class="pill">Sans allergène majeur</span>`}
+            </div>
+            <div class="recipe-actions">
+              <button class="btn small primary" onclick="openRecipe('${r.id}')">Voir recette</button>
+              <button class="btn small ghost" onclick="toggleSave('${r.id}')">${saved.has(r.id) ? "★ Enregistrée" : "☆ Enregistrer"}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRecipes(){
+      getInputs();
+      const meal = $("#recipeMealFilter").value;
+      let list = recipes.filter(r => meal === "all" ? true : r.meal === meal).filter(r => allowed(r, null, false));
+      if(!list.length) list = recipes.filter(r => meal === "all" ? true : r.meal === meal).filter(r => allowed(r, null, true));
+      $("#recipesGrid").innerHTML = list.length ? list.map(recipeCard).join("") : `<div class="empty" style="grid-column:1/-1">Aucune recette ne correspond à ces critères.</div>`;
+    }
+
+    function shoppingData(){
+      const map = {};
+      if(!Object.keys(state.plan).length) return [];
+      days.forEach(day=>{
+        MEALS.forEach(meal=>{
+          const id = state.plan[day]?.[meal];
+          const r = id ? byId(id) : null;
+          if(!r) return;
+          r.ingredients.forEach(i=>{
+            const key = `${i.name}|${i.unit}`;
+            if(!map[key]) map[key] = {name:i.name, unit:i.unit, qty:0, price:0, cat:i.cat};
+            map[key].qty += i.qty * quantityScale();
+            map[key].price += i.price * costScale();
+          });
+        });
+      });
+      return Object.values(map).sort((a,b)=>a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
+    }
+
+    function formatQty(q, unit){
+      if(unit.includes("c.") || unit === "sachet" || unit === "cube" || unit === "gousse") return `${Math.ceil(q)} ${unit}`;
+      if(unit === "pièce" || unit === "pièces" || unit === "botte" || unit === "tranches") return `${Math.ceil(q)} ${unit}`;
+      if(unit === "g") return q >= 1000 ? `${(q/1000).toFixed(1).replace(".",",")} kg` : `${Math.round(q)} g`;
+      if(unit === "ml") return q >= 1000 ? `${(q/1000).toFixed(1).replace(".",",")} L` : `${Math.round(q)} ml`;
+      return `${Math.round(q*10)/10} ${unit}`;
+    }
+
+    function renderShopping(){
+      const data = shoppingData();
+      if(!data.length){
+        $("#shoppingList").innerHTML = `<div class="empty">Générez un menu pour créer votre liste de courses.</div>`;
+        return;
+      }
+      const cats = [...new Set(data.map(i=>i.cat))];
+      $("#shoppingList").innerHTML = cats.map(cat=>`
+        <h3 class="category-title">${cat}</h3>
+        ${data.filter(i=>i.cat===cat).map(i=>`
+          <label class="shop-item">
+            <input type="checkbox" onchange="this.closest('.shop-item').classList.toggle('done',this.checked)">
+            <span><strong>${i.name}</strong><span>${formatQty(i.qty, i.unit)}</span></span>
+            <strong>${money(i.price)}</strong>
+          </label>
+        `).join("")}
+      `).join("");
+    }
+
+    function renderProfile(){
+      const settings = [
+        ["Budget", money(state.budget)],
+        ["Personnes", state.people],
+        ["Magasin", state.store],
+        ["Régime", state.diet],
+        ["Filtres actifs", state.filters.length ? state.filters.join(", ") : "Aucun"],
+        ["Allergies", state.allergies.length ? state.allergies.join(", ") : "Aucune"],
+        ["Aliments exclus", state.dislikedFoods.length ? state.dislikedFoods.join(", ") : "Aucun"]
+      ];
+      $("#profileSettings").innerHTML = settings.map(([k,v]) => `
+        <div class="shop-item"><strong>${k}</strong><span>${v}</span></div>
+      `).join("");
+      if(!saved.size){
+        $("#savedList").innerHTML = `<div class="empty">Aucune recette enregistrée.</div>`;
+      }else{
+        $("#savedList").innerHTML = [...saved].map(id=>{
+          const r = byId(id);
+          if(!r) return "";
+          return `
+            <div class="saved-row">
+              <img src="${r.image}" alt="${escapeHtml(r.name)}" onerror="imgFallback(this)">
+              <div><strong>${r.name}</strong><br><span style="color:var(--muted);font-size:.84rem">${mealLabels[r.meal]} • ${money(recipeCost(r))}</span></div>
+              <button class="btn small ghost danger" onclick="toggleSave('${r.id}')">✕</button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderAll(){
+      renderWeek();
+      renderBudget();
+      renderShopping();
+      renderProfile();
+      renderRecipes();
+    }
+
+    function showView(name){
+      $$(".view").forEach(v => v.classList.remove("active"));
+      $$(".navlinks button").forEach(b => b.classList.remove("active"));
+      $("#"+name).classList.add("active");
+      $$(".navlinks button[data-nav='"+name+"']").forEach(b => b.classList.add("active"));
+    }
+
+    function showToast(msg){
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3500);
+    }
+
+    function toggleSave(id){
+      if(saved.has(id)){ saved.delete(id); } else { saved.add(id); }
+      persistSaved();
+      renderRecipes();
+      renderProfile();
+      const r = byId(id);
+      showToast(r ? (saved.has(id) ? `✓ ${r.name} enregistrée` : `${r.name} retirée des favoris`) : "");
+    }
+
+    function openRecipe(id){
+      const r = byId(id);
+      if(!r) return;
+      const scale = quantityScale();
+      const cost = recipeCost(r);
+      const perP = perPerson(r);
+      const certHtml = r.halalCert ? `<div class="cert">⚠️ ${r.halalCert}</div>` : "";
+      const allergenBadges = r.allergens.length
+        ? r.allergens.map(a => `<span class="pill red">Allergie : ${a}</span>`).join("")
+        : `<span class="pill">Sans allergène majeur</span>`;
+      const dietaryBadges = [
+        r.vegetarian ? `<span class="pill">Végétarien</span>` : "",
+        r.halal ? `<span class="pill">Halal compatible</span>` : "",
+        r.economic ? `<span class="pill">Économique</span>` : "",
+        r.pork ? `<span class="pill red">Contient porc</span>` : ""
+      ].filter(Boolean).join("");
+      $("#modalContent").innerHTML = `
+        <div class="modal-hero">
+          <img src="${r.image}" alt="${escapeHtml(r.name)}" onerror="imgFallback(this)">
+          <div class="modal-info">
+            <button class="close" onclick="closeModal()">✕</button>
+            <div class="meta" style="margin-bottom:8px">
+              <span class="pill">${mealLabels[r.meal]}</span>
+              <span class="pill beige">${money(cost)}</span>
+              <span class="pill">${r.time} min</span>
+            </div>
+            <h2>${r.name}</h2>
+            <p>${r.desc}</p>
+            ${certHtml}
+            <div class="meta">${dietaryBadges}${allergenBadges}</div>
+            <div style="margin-top:10px;font-size:.88rem;color:var(--muted)">
+              Coût par personne : <strong>${money(perP)}</strong> — pour ${state.people} personne(s)
+            </div>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3 style="margin:0 0 10px">Ingrédients</h3>
+            <ul class="list">
+              ${r.ingredients.map(i => `
+                <li><strong>${i.name}</strong> — ${formatQty(i.qty * scale, i.unit)} <span style="color:var(--muted)">(${money(i.price * costScale() / quantityScale() * i.qty * scale)})</span></li>
+              `).join("")}
+            </ul>
+          </div>
+          <div>
+            <h3 style="margin:0 0 10px">Préparation</h3>
+            <ol class="list">
+              ${r.steps.map(s => `<li>${s}</li>`).join("")}
+            </ol>
+          </div>
+        </div>
+      `;
+      $("#recipeModal").classList.add("open");
+    }
+
+    function closeModal(){
+      $("#recipeModal").classList.remove("open");
+    }
+
+    /* ---- Init disliked picker ---- */
+    function initDislikedPicker(){
+      const container = $("#dislikedOptions");
+      container.innerHTML = dislikedCatalog.map(food => `
+        <label class="disliked-option">
+          <input type="checkbox" value="${escapeHtml(food)}" onchange="updateDisliked()"> ${escapeHtml(food)}
+        </label>
+      `).join("");
+    }
+
+    function updateDisliked(){
+      const checked = $$("#dislikedOptions input:checked").map(i => i.value);
+      checked.forEach(food => {
+        if(!state.dislikedFoods.includes(food)){
+          state.dislikedFoods.push(food);
+        }
+      });
+      // Remove unchecked ones that were added via picker (not custom)
+      state.dislikedFoods = state.dislikedFoods.filter(f => {
+        // Keep custom ones (not in catalog)
+        if(!dislikedCatalog.includes(f)) return true;
+        // Keep if still checked
+        return checked.includes(f);
+      });
+      persistDisliked();
+      renderDislikedChips();
+    }
+
+    function renderDislikedChips(){
+      const container = $("#dislikedChips");
+      if(!state.dislikedFoods.length){
+        container.innerHTML = `<span class="disliked-empty">Aucun aliment détesté — ajoutez-en ci-dessous</span>`;
+        return;
+      }
+      container.innerHTML = state.dislikedFoods.map(food => `
+        <div class="disliked-chip">
+          ${escapeHtml(food)}
+          <button class="remove-disliked" onclick="removeDisliked('${escapeHtml(food).replace(/'/g,"\\'")}')" aria-label="Retirer ${escapeHtml(food)}">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function removeDisliked(food){
+      state.dislikedFoods = state.dislikedFoods.filter(d => d !== food);
+      // Uncheck in picker
+      $$("#dislikedOptions input").forEach(i => { if(i.value === food) i.checked = false; });
+      persistDisliked();
+      renderDislikedChips();
+    }
+
+    /* ---- Event listeners ---- */
+    $$(".navlinks button[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => showView(btn.dataset.nav));
+    });
+
+    $("#mobileToggle").addEventListener("click", () => {
+      $("#navlinks").classList.toggle("open");
+    });
+
+    $("#heroGenerate").addEventListener("click", generatePlan);
+    $("#generateBtn").addEventListener("click", generatePlan);
+    $("#regenBtn").addEventListener("click", generatePlan);
+
+    $("#applyFilters").addEventListener("click", () => {
+      getInputs();
+      renderRecipes();
+    });
+
+    $("#clearChecks").addEventListener("click", () => {
+      $$("#shoppingList input[type=checkbox]").forEach(c => { c.checked = false; c.closest(".shop-item")?.classList.remove("done"); });
+    });
+
+    $("#resetSaved").addEventListener("click", () => {
+      saved.clear();
+      persistSaved();
+      renderProfile();
+      showToast("Favoris vidés.");
+    });
+
+    $("#addDislikedBtn").addEventListener("click", () => {
+      const val = $("#dislikedInput").value.trim();
+      if(!val) return;
+      const norm = normalizeFood(val);
+      if(!state.dislikedFoods.some(d => normalizeFood(d) === norm)){
+        state.dislikedFoods.push(val);
+        persistDisliked();
+        renderDislikedChips();
+        // Check in picker if exists
+        $$("#dislikedOptions input").forEach(i => { if(normalizeFood(i.value) === norm) i.checked = true; });
+      }
+      $("#dislikedInput").value = "";
+    });
+
+    $("#dislikedInput").addEventListener("keydown", e => {
+      if(e.key === "Enter"){ e.preventDefault(); $("#addDislikedBtn").click(); }
+    });
+
+    $("#recipeModal").addEventListener("click", e => {
+      if(e.target === $("#recipeModal")) closeModal();
+    });
+
+    /* ---- Initial render ---- */
+    initDislikedPicker();
+    renderDislikedChips();
+    renderRecipes();
+    renderProfile();
+  </script>
+</body>
+</html>
